@@ -615,7 +615,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .enlace-referidos svg { width: 1.1rem; height: 1.1rem; flex: none; }
 .enlace-referidos:hover, .enlace-referidos.activo { background: var(--gold-grad); color: var(--navy-950); border-color: transparent; }
-@media (max-width: 1080px) and (min-width: 761px) { .nav { gap: .95rem; } .nav a.enlace { font-size: .9rem; } }
+@media (max-width: 1080px) and (min-width: 961px) { .nav { gap: .95rem; } .nav a.enlace { font-size: .9rem; } }
 
 /* medalla "hasta $500" */
 .referidos-medalla {
@@ -868,16 +868,16 @@ button, input, select { font: inherit; color: inherit; }
 .enlace-publicar { color: var(--white); border-color: rgba(228,232,238,.5); background: rgba(255,255,255,.06); }
 .enlace-publicar:hover, .enlace-publicar.activo { background: var(--silver-grad); color: var(--navy-950); }
 .menu-movil { display: none; }
-@media (max-width: 1240px) and (min-width: 761px) {
+@media (max-width: 1240px) and (min-width: 961px) {
   .nav { gap: .8rem; }
   .nav a.enlace[href="#"], .nav a.enlace[href="index.html"] { display: none; }   /* "Inicio": el logo ya lleva al inicio */
   .nav .btn-wa .txt-largo { display: none; }
 }
-@media (max-width: 1040px) and (min-width: 761px) {
+@media (max-width: 1040px) and (min-width: 961px) {
   .nav a.enlace[href$="#contacto"] { display: none; }
   .enlace-referidos { font-size: .82rem; padding: .38rem .7rem .38rem .6rem; }
 }
-@media (max-width: 760px) {
+@media (max-width: 960px) {   /* menú ☰ en celular y tablet vertical */
   .menu-movil {
     display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .8rem; border-radius: 999px; cursor: pointer;
     border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: var(--white); font-weight: 600; font-size: .88rem;
@@ -1034,30 +1034,6 @@ html:not(.es-navidad) .diapo-navidad { display: none; }
   .diapo-grid { grid-template-columns: 1fr 1fr; }
   .diapo-titulo { font-size: clamp(1.9rem, 4.6vw, 2.6rem); }
 }
-/* Celular: una sola columna; las fotos pasan al fondo (oscurecidas) y el texto queda en HTML, legible.
-   La de Navidad conserva la imagen completa, más pequeña. */
-@media (max-width: 760px) {
-  .diapo { min-height: 0; align-items: stretch; }
-  .diapo-grid { grid-template-columns: 1fr; gap: 1rem; text-align: center; padding: 1.6rem 1.25rem 3.6rem; align-content: center; width: 100%; }
-  .diapo-fondo { display: block; }
-  .diapo-foto, .diapo-visual { display: none; }
-  .diapo-navidad .diapo-foto { display: block; order: -1; }
-  .foto-completa img { max-height: 34svh; max-height: 34vh; margin-inline: auto; }
-  @supports (height: 1svh) { .foto-completa img { max-height: 34svh; } }
-  .diapo-titulo { font-size: clamp(1.8rem, 8.4vw, 2.4rem); margin: .8rem 0 .7rem; }
-  .titulo-capitulo { margin-top: 0; }
-  .diapo-sub { font-size: .98rem; margin: 0 auto 1.2rem; }
-  .diapo-servicios { justify-content: center; }
-  .diapo-tasa { justify-content: center; }
-  .diapo-botones { flex-direction: column; }
-  .diapo-botones .btn { width: 100%; padding-block: .95rem; }
-  .diapo-nota { margin-inline: auto; font-size: .76rem; }
-  .diapo-tel { display: none; }
-  .carrusel-flecha { top: auto; bottom: .55rem; transform: none; width: 40px; height: 40px; font-size: 1.7rem; }
-  .carrusel-flecha.anterior { left: .6rem; }
-  .carrusel-flecha.siguiente { right: .6rem; }
-  .carrusel-puntos { bottom: .9rem; }
-}
 @media (prefers-reduced-motion: reduce) {
   .diapo, .diapo.activa { transition: none; }
 }
@@ -1066,11 +1042,6 @@ html:not(.es-navidad) .diapo-navidad { display: none; }
 .financia-compacta .seccion-titulo { display: block; text-align: center; }
 .financia-compacta h2 { text-transform: none; line-height: 1.2; font-size: clamp(1.6rem, 3.2vw, 2.3rem); }
 .financia-compacta .servicios { margin-top: 0; }
-@media (max-width: 760px) {
-  /* el banner trae texto dibujado: de fondo se difumina para que no compita con el título */
-  .diapo-capitulo .diapo-fondo img { filter: blur(6px) brightness(.75); transform: scale(1.15); object-position: 70% center; }
-  .diapo-etiqueta { font-size: .7rem; letter-spacing: .12em; }
-}
 
 /* ==========================================================
    PÁGINA "PROTECCIÓN DE DATOS" (proteccion-datos.html)
@@ -1139,3 +1110,90 @@ html { scroll-padding-top: 90px; }
   .tabla-publica td:first-child::before { content: "✓ Se publica"; }
   .tabla-publica td:last-child::before { content: "✕ No se publica"; color: #9b2c2c; }
 }
+
+/* ==========================================================
+   CARRUSEL EN CELULAR (menos de 768 px)
+   - Alto fijo: como máximo el 75 % de la pantalla, para que se vea que hay más abajo.
+   - La foto es el fondo (object-fit: cover, nunca se deforma) con una capa oscura suave
+     y el texto abajo, encima. Navidad: la imagen completa (contain) sobre fondo azul con
+     nieve y el texto compacto debajo.
+   - Abajo queda una franja libre para flechas y puntitos: no tapan el texto ni el botón.
+   ========================================================== */
+/* Ninguna imagen del carrusel se deforma, en ningún tamaño */
+.diapo img { object-fit: cover; }
+.foto-completa img { object-fit: contain; aspect-ratio: 1122 / 1402; }
+.foto-poster img { object-fit: contain; aspect-ratio: 1080 / 650; }
+.diapo-foto { align-self: center; }
+
+@media (max-width: 767px) {
+  .carrusel { height: 75vh; max-height: 640px; min-height: 430px; }
+  @supports (height: 1svh) { .carrusel { height: 75svh; } }
+  .carrusel-pista, .diapo { height: 100%; }
+  .diapo { min-height: 0; display: block; }
+  .diapo-grid {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 0;
+    height: 100%; width: 100%; text-align: center;
+    padding: 1rem 1.15rem 4.1rem;      /* abajo: franja de flechas y puntitos */
+  }
+  .diapo-texto { flex: none; }
+  .diapo-foto, .diapo-visual, .diapo-tel { display: none; }
+
+  /* foto de fondo */
+  .diapo-fondo { display: block; }
+  .diapo-fondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; transform: none; }
+  .diapo-fondo::after { background: linear-gradient(180deg, rgba(5,15,43,.15) 0%, rgba(5,15,43,.35) 35%, rgba(5,15,43,.86) 62%, rgba(5,15,43,.96) 100%); }
+  .diapo-capitulo .diapo-fondo img { object-position: 49% 0%; }    /* el personaje */
+  .diapo-financia .diapo-fondo img { object-position: 50% 15%; }   /* la familia */
+  .diapo-quees .diapo-fondo img { object-position: 50% 20%; }
+  /* el banner trae texto dibujado a los lados: se oscurecen los bordes y queda a la vista el personaje */
+  .diapo-capitulo .diapo-fondo::after { background:
+    radial-gradient(ellipse 34% 40% at 50% 26%, rgba(5,15,43,0) 55%, rgba(5,15,43,.92) 100%),
+    linear-gradient(180deg, rgba(5,15,43,.2) 0%, rgba(5,15,43,.45) 30%, rgba(5,15,43,.9) 52%, rgba(5,15,43,.97) 100%); }
+  .diapo-publicar .diapo-visual { display: grid; order: -1; margin: auto 0 .9rem; }
+  .diapo-publicar .publicar-insignias { padding: .9rem 1rem; gap: .6rem; width: min(100%, 300px); margin-inline: auto; }
+  .diapo-publicar .publicar-insignias li { font-size: .9rem; text-align: left; }
+  .diapo-publicar .publicar-insignias svg { width: 2rem; height: 2rem; padding: .4rem; }
+
+  /* textos compactos */
+  .diapo-etiqueta { font-size: .68rem; letter-spacing: .12em; padding: .3rem .8rem; }
+  .diapo-titulo { font-size: clamp(1.6rem, 7.6vw, 2.15rem); margin: .55rem 0 .7rem; }
+  .titulo-capitulo { margin-top: 0; }
+  .titulo-capitulo small { font-size: .5em; }
+  .diapo-sub { font-size: .93rem; line-height: 1.45; margin: 0 auto .9rem; }
+  .diapo-capitulo .diapo-servicios { justify-content: center; font-size: 1rem; margin-bottom: .9rem; }
+  .diapo-financia .diapo-etiqueta, .diapo-quees .diapo-sub { display: none; }
+  .diapo-tasa { justify-content: center; }
+  .diapo-botones { flex-direction: column; gap: .55rem; }
+  .diapo-botones .btn { width: 100%; padding-block: .85rem; }
+  .diapo-nota { margin: .7rem auto 0; font-size: .7rem; line-height: 1.35; }
+
+  /* sin foto: medalla pequeña arriba del texto */
+  .diapo-referidos .diapo-visual { display: grid; order: -1; margin: auto 0 .8rem; }
+  .diapo-referidos .referidos-medalla.grande { --tam: 118px; }
+
+  /* Navidad: imagen completa arriba + texto compacto */
+  .diapo-navidad .diapo-grid { justify-content: flex-start; padding-top: .9rem; }
+  .diapo-navidad .diapo-foto {
+    display: block; position: relative; order: -1; flex: 1 1 0; min-height: 0; width: 100%; margin-bottom: .7rem;
+  }
+  .diapo-navidad .diapo-foto img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain; box-shadow: none; border-radius: 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+  .diapo-navidad .diapo-etiqueta, .diapo-navidad .diapo-sub { display: none; }
+  .diapo-navidad .diapo-titulo { font-size: clamp(1.55rem, 7vw, 2rem); margin: 0 0 .6rem; }
+  .diapo-navidad .navidad-hogar { display: inline; }
+
+  /* flechas y puntitos en la franja inferior */
+  .carrusel-flecha { top: auto; bottom: .6rem; transform: none; width: 44px; height: 44px; font-size: 1.7rem; background: rgba(5,15,43,.6); }
+  .carrusel-flecha.anterior { left: .6rem; }
+  .carrusel-flecha.siguiente { right: .6rem; }
+  .carrusel-puntos { bottom: .65rem; left: 3.6rem; right: 3.6rem; }
+  .carrusel-puntos button { width: 28px; height: 44px; }
+}
+/* pantallas muy bajas (o celular horizontal): se esconde lo secundario */
+@media (max-width: 767px) and (max-height: 640px) {
+  .diapo-publicar .diapo-visual { display: none; }
+  .diapo-referidos .referidos-medalla.grande { --tam: 92px; }
+  .diapo-sub, .diapo-etiqueta, .diapo-capitulo .diapo-servicios { display: none; }
+  .diapo-nota { font-size: .66rem; }
+}
+/* tablet y pantallas medianas: las flechas laterales no tocan el texto */
+@media (min-width: 768px) and (max-width: 1330px) { .diapo-grid { padding-inline: 3.7rem; } }
