@@ -28,7 +28,7 @@
     "Departamento completo"
   ],
   "viasAcceso": "A una cuadra de la Av. Leonidas Dubles",
-  "descripcion": "Casa unifamiliar de 208 m² de construcción y 200 m² de terreno. Cuenta con un departamento completo con cocina, sala y baño. Está ubicada en el sector de Caupicho, en las calles E53 y E3J, a una cuadra de la vía principal Leonidas Dubles.",
+  "descripcion": "Casa unifamiliar de 208 m² de construcción y 200 m² de terreno. Cuenta con un departamento completo con cocina, sala y baño. Está ubicada en el sector de Caupicho, a una cuadra de la vía principal Leonidas Dubles.",
   "fotoPrincipal": "/img/propiedades/quito-caupicho-casa/01.jpg",
   "galeria": [
     "/img/propiedades/quito-caupicho-casa/02.jpg",
@@ -40,6 +40,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Caupicho, Quito, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Casa unifamiliar",
   "ordenCatalogo": 50,

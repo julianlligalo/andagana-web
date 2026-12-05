@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andagana Corporación | Financiamos Oportunidades, Entregamos Hogares</title>
-  <meta name="description" content="Casas, terrenos, departamentos y locales en venta en Ambato, Quito y el centro del Ecuador, con financiamiento inmediato. Andagana Corporación.">
+  <meta name="description" content="Casas, terrenos, departamentos y locales en venta en Ambato, Quito y el centro del Ecuador, con asesoría para tu financiamiento. Andagana Corporación.">
   <meta name="theme-color" content="#0a1a45">
   <link rel="alternate" type="application/rss+xml" title="Andagana Corporación – Propiedades disponibles" href="feed.xml">
   <link rel="icon" type="image/png" href="img/logo-icono.png">
@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
+  <!-- Portada de Navidad: del 1 de diciembre al 6 de enero (pruebas: ?navidad=1 o ?navidad=0) -->
+  <script>(function () { var q = new URLSearchParams(location.search).get("navidad"), d = new Date(), m = d.getMonth(), n = d.getDate(); if (q === "1" || (q !== "0" && (m === 11 || (m === 0 && n <= 6)))) document.documentElement.classList.add("es-navidad"); })();</script>
   <!-- Google Analytics 4 y aviso de cookies -->
   <script src="js/analitica.js"></script>
   <!-- Contador de visitas (GoatCounter) -->
@@ -26,10 +28,11 @@
         <span class="marca-texto"><strong>ANDAGANA</strong><small>Corporación</small></span>
       </a>
       <nav class="nav" aria-label="Principal">
-        <a class="enlace" href="#inicio">Inicio</a>
+        <a class="enlace" href="#">Inicio</a>
         <a class="enlace" href="#financiamiento">Financiamiento</a>
         <a class="enlace" href="#propiedades">Propiedades</a>
         <a class="enlace" href="#contacto">Contacto</a>
+        <a class="enlace-referidos enlace-publicar" href="publicar.html" data-icono="casa"><span>Publica tu propiedad</span></a>
         <a class="enlace-referidos" href="recomendar.html" data-icono="regalo"><span>Recomienda y gana</span></a>
         <a class="btn btn-wa" data-wa-general target="_blank" rel="noopener" data-icono="whatsapp"><span><span class="txt-largo">Escríbenos por </span>WhatsApp</span></a>
       </nav>
@@ -37,85 +40,159 @@
   </header>
 
   <main>
-    <!-- 1. PORTADA (banner) -->
-    <section class="banner" id="inicio" aria-label="Portada">
-      <!-- Computadora y tableta: la imagen completa del banner -->
-      <div class="banner-img">
-        <img src="img/portada/banner.jpg" width="1080" height="650"
-             alt="Tu próximo capítulo comienza aquí. Compra, venta y financiamiento. Agenda tu cita al 0992674556.">
-        <div class="banner-acciones">
-          <a class="btn btn-plata" href="#propiedades" data-icono="buscar">Ver propiedades</a>
-          <a class="btn btn-wa" data-wa-general data-wa-msg="Hola Andagana Corporación, me gustaría agendar una cita para conocer sus propiedades y opciones de financiamiento." target="_blank" rel="noopener" data-icono="whatsapp">Agenda tu cita</a>
-        </div>
-      </div>
-      <!-- Celular: el mismo diseño con texto real sobre la foto -->
-      <div class="banner-movil">
-        <div class="banner-movil-fondo" aria-hidden="true"></div>
-        <div class="contenedor">
-          <h1 class="banner-titulo"><small>Tu</small> <span class="azul">Próximo</span> <span class="blanco">Capítulo</span> <span class="azul">Comienza</span> <span class="blanco">Aquí</span></h1>
-          <ul class="banner-servicios">
-            <li>Compra</li><li>Venta</li><li>Financiamiento</li>
-          </ul>
-          <div class="banner-botones">
-            <a class="btn btn-plata" href="#propiedades" data-icono="buscar">Ver propiedades</a>
-            <a class="btn btn-wa" data-wa-general data-wa-msg="Hola Andagana Corporación, me gustaría agendar una cita para conocer sus propiedades y opciones de financiamiento." target="_blank" rel="noopener" data-icono="whatsapp">Agenda tu cita</a>
-          </div>
-          <p class="banner-tel">Agenda tu cita: <strong data-tel></strong></p>
-        </div>
-      </div>
-    </section>
+    <!-- 1. PORTADA EN CARRUSEL (js/carrusel.js)
+         - Cambia cada 6 s; flechas, puntitos, deslizar con el dedo y teclado.
+         - La diapositiva de Navidad solo existe del 1 de diciembre al 6 de enero
+           (para verla fuera de esas fechas: index.html?navidad=1 · para ocultarla: ?navidad=0).
+         - Para agregar una diapositiva, copia un <article class="diapo"> y cambia su data-diapo. -->
+    <section class="carrusel" id="inicio" aria-roledescription="carrusel" aria-label="Destacados de Andagana Corporación" tabindex="-1">
+      <div class="carrusel-pista">
 
-    <!-- RECOMIENDA Y GANA (programa de referidos) -->
-    <section class="referidos-portada" aria-labelledby="referidos-titulo">
-      <div class="contenedor">
-        <div class="referidos-tarjeta aparecer">
-          <div class="referidos-medalla" aria-hidden="true">
-            <span class="medalla-hasta">hasta</span>
-            <span class="medalla-monto"><sup>$</sup>500</span>
-            <span class="medalla-pie">de comisión</span>
+        <!-- Navidad -->
+        <article class="diapo diapo-navidad" data-diapo="navidad" aria-roledescription="diapositiva">
+          <div class="navidad-nieve" aria-hidden="true"></div>
+          <div class="contenedor diapo-grid">
+            <div class="diapo-texto">
+              <span class="diapo-etiqueta etiqueta-oro"><span aria-hidden="true">✦</span> Felices fiestas <span aria-hidden="true">✦</span></span>
+              <h2 class="diapo-titulo">Este año, <span class="navidad-script">regálate</span> <span class="navidad-hogar">un hogar</span></h2>
+              <p class="diapo-sub">Casas, terrenos y departamentos en Ambato, Quito y el centro del país.</p>
+              <div class="diapo-botones">
+                <a class="btn btn-oro" href="#propiedades" data-icono="buscar" data-diapo-boton>Ver propiedades</a>
+              </div>
+            </div>
+            <figure class="diapo-foto foto-completa">
+              <img data-src="img/portada/banner-navidad.jpg" width="1122" height="1402" fetchpriority="high" decoding="async"
+                   alt="Bienvenido diciembre: Papá Noel y un cliente abren un regalo dentro de una esfera navideña. Corporación Andagana.">
+              <script>/* solo se descarga en temporada (1 dic – 6 ene) */ if (document.documentElement.classList.contains("es-navidad")) { var im = document.currentScript.previousElementSibling; im.src = im.dataset.src; im.removeAttribute("data-src"); }</script>
+            </figure>
           </div>
-          <div class="referidos-texto">
-            <span class="referidos-etiqueta" data-icono="regalo">Recomienda y gana</span>
-            <h2 id="referidos-titulo">¿Conoces a alguien que vende su propiedad? <span class="dorado">Recomiéndalo y gana hasta&nbsp;$500</span></h2>
-            <p>Refiérenos el contacto y cobra tu comisión al firmarse la escritura.</p>
+        </article>
+
+        <!-- Tu próximo capítulo comienza aquí -->
+        <article class="diapo diapo-capitulo" data-diapo="proximo_capitulo" aria-roledescription="diapositiva">
+          <div class="diapo-fondo" aria-hidden="true"><img src="img/portada/banner.jpg" alt="" width="1080" height="650" decoding="async"></div>
+          <div class="contenedor diapo-grid">
+            <div class="diapo-texto">
+              <h1 class="diapo-titulo titulo-capitulo"><small>Tu</small> <span class="azul">próximo</span> capítulo <span class="azul">comienza</span> aquí</h1>
+              <ul class="diapo-servicios"><li>Compra</li><li>Venta</li><li>Financiamiento</li></ul>
+              <div class="diapo-botones">
+                <a class="btn btn-plata" href="#propiedades" data-icono="buscar" data-diapo-boton>Ver propiedades</a>
+                <a class="btn btn-wa" data-wa-general data-wa-msg="Hola Andagana Corporación, me gustaría agendar una cita para conocer sus propiedades y la asesoría para mi financiamiento." target="_blank" rel="noopener" data-icono="whatsapp" data-diapo-boton>Agenda tu cita</a>
+              </div>
+              <p class="diapo-tel">Agenda tu cita: <strong data-tel></strong></p>
+            </div>
+            <figure class="diapo-foto foto-poster">
+              <img src="img/portada/banner.jpg" width="1080" height="650" decoding="async"
+                   alt="Tu próximo capítulo comienza aquí. Compra, venta y financiamiento.">
+            </figure>
           </div>
-          <div class="referidos-accion">
-            <a class="btn btn-oro" href="recomendar.html" data-icono="chat">Recomendar una propiedad</a>
-            <a class="referidos-mas" href="recomendar.html#como-funciona">¿Cómo funciona?</a>
+        </article>
+
+        <!-- Te ayudamos a financiar tu propiedad -->
+        <article class="diapo diapo-financia" data-diapo="financiamiento" aria-roledescription="diapositiva">
+          <div class="diapo-fondo" aria-hidden="true"><img data-src="img/portada/financiamos-foto.jpg" alt="" width="632" height="715"></div>
+          <div class="contenedor diapo-grid">
+            <div class="diapo-texto">
+              <span class="diapo-etiqueta">Asesoría para tu financiamiento</span>
+              <h2 class="diapo-titulo">Te ayudamos a financiar tu propiedad
+                <span class="diapo-tasa"><span>tasas desde el</span> <b>8,5%<sup>*</sup></b></span>
+              </h2>
+              <div class="diapo-botones">
+                <a class="btn btn-wa" data-wa-general data-wa-msg="Hola Andagana Corporación, me gustaría recibir asesoría para financiar una propiedad con tasas desde el 8,5%." target="_blank" rel="noopener" data-icono="whatsapp" data-diapo-boton>Solicitar asesoría</a>
+              </div>
+              <p class="diapo-nota" data-nota-tasa>*Tasa referencial de entidades del sistema financiero con las que gestionamos créditos. Sujeta a análisis y aprobación de la entidad. Corporación Andagana no otorga créditos; brinda asesoría y acompañamiento.</p>
+            </div>
+            <figure class="diapo-foto foto-marco">
+              <img data-src="img/portada/financiamos-foto.jpg" width="632" height="715" alt="Familia feliz frente a su nueva casa">
+            </figure>
           </div>
-        </div>
+        </article>
+
+        <!-- Recomienda y gana -->
+        <article class="diapo diapo-referidos" data-diapo="recomienda_y_gana" aria-roledescription="diapositiva">
+          <div class="contenedor diapo-grid">
+            <div class="diapo-texto">
+              <span class="diapo-etiqueta etiqueta-oro" data-icono="regalo">Programa de referidos</span>
+              <h2 class="diapo-titulo">Recomienda y gana <span class="dorado">hasta&nbsp;$500</span></h2>
+              <p class="diapo-sub">¿Conoces a alguien que vende su propiedad? Refiérenos el contacto y cobra tu comisión al firmarse la escritura.</p>
+              <div class="diapo-botones">
+                <a class="btn btn-oro" href="recomendar.html" data-icono="chat" data-diapo-boton>Recomendar una propiedad</a>
+              </div>
+            </div>
+            <div class="diapo-visual" aria-hidden="true">
+              <div class="referidos-medalla grande">
+                <span class="medalla-hasta">hasta</span>
+                <span class="medalla-monto"><sup>$</sup>500</span>
+                <span class="medalla-pie">de comisión</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publica tu propiedad -->
+        <article class="diapo diapo-publicar" data-diapo="publica_tu_propiedad" aria-roledescription="diapositiva">
+          <div class="contenedor diapo-grid">
+            <div class="diapo-texto">
+              <span class="diapo-etiqueta">Para propietarios</span>
+              <h2 class="diapo-titulo">Publica tu propiedad <span class="plateado">con nosotros</span></h2>
+              <p class="diapo-sub">¿Vendes o arriendas? Envíanos los datos y un asesor te contactará. Solo publicamos con el encargo de comercialización firmado.</p>
+              <div class="diapo-botones">
+                <a class="btn btn-plata" href="publicar.html" data-icono="casa" data-diapo-boton>Publicar mi propiedad</a>
+              </div>
+            </div>
+            <div class="diapo-visual" aria-hidden="true">
+              <ul class="publicar-insignias">
+                <li data-icono="camara">Fotos y ficha en PDF</li>
+                <li data-icono="chat">Difusión en web y redes</li>
+                <li data-icono="firma">Acompañamiento hasta la escritura</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ¿Qué es comprar con financiamiento? -->
+        <article class="diapo diapo-quees" data-diapo="que_es_financiamiento" aria-roledescription="diapositiva">
+          <div class="diapo-fondo" aria-hidden="true"><img data-src="img/portada/que-es-foto.jpg" alt="" width="486" height="768"></div>
+          <div class="contenedor diapo-grid">
+            <div class="diapo-texto">
+              <span class="diapo-etiqueta">Financiamiento</span>
+              <h2 class="diapo-titulo">¿Qué es comprar con <span class="dorado">financiamiento?</span></h2>
+              <p class="diapo-sub">No necesitas pagar el 100% de contado: das una entrada y el resto lo financia una entidad del sistema financiero. Te acompañamos en todo el trámite.</p>
+              <div class="diapo-botones">
+                <a class="btn btn-plata" href="#como-funciona" data-icono="flechaDer" data-diapo-boton>Conocer más</a>
+              </div>
+            </div>
+            <figure class="diapo-foto foto-marco">
+              <img data-src="img/portada/que-es-foto.jpg" width="486" height="768" alt="Familia con las llaves de su nueva casa">
+            </figure>
+          </div>
+        </article>
       </div>
+
+      <button type="button" class="carrusel-flecha anterior" aria-label="Diapositiva anterior"><span aria-hidden="true">‹</span></button>
+      <button type="button" class="carrusel-flecha siguiente" aria-label="Diapositiva siguiente"><span aria-hidden="true">›</span></button>
+      <div class="carrusel-puntos" role="group" aria-label="Elegir diapositiva"></div>
     </section>
 
     <section class="franja" aria-label="Por qué elegirnos">
       <div class="contenedor">
         <div class="franja-item" data-icono="apreton"><span><strong>Venta inmediata</strong>Trámites ágiles y acompañamiento</span></div>
         <div class="franja-item" data-icono="escudo"><span><strong>Compra segura</strong>Documentos en regla</span></div>
-        <div class="franja-item" data-icono="dinero"><span><strong>Financiamiento inmediato</strong>En todas nuestras propiedades</span></div>
+        <div class="franja-item" data-icono="dinero"><span><strong>Asesoría para tu financiamiento</strong>Te acompañamos en el trámite con la entidad financiera</span></div>
       </div>
     </section>
 
-    <!-- 2. FINANCIAMOS TU PROPIEDAD -->
-    <section class="seccion financia" id="financiamiento">
+    <!-- 2. CÓMO TE AYUDAMOS (el titular "Te ayudamos a financiar..." y la nota del 8,5% están en el carrusel) -->
+    <section class="seccion financia financia-compacta" id="financiamiento">
       <div class="contenedor">
-        <div class="financia-grid">
-          <div class="financia-texto aparecer">
-            <span class="eyebrow">Financiamiento</span>
-            <h2>Financiamos tu propiedad
-              <span class="tasa"><span class="tasa-desde">desde el</span><span class="tasa-num"><b>8,5%</b><sup>*</sup></span><span class="tasa-int">de interés</span></span>
-            </h2>
-            <p class="nota-tasa">*Tasa referencial desde el 8,5% anual. Sujeta a análisis, aprobación del crédito y condiciones vigentes.</p>
-            <p class="frase-script">Tu hogar también es una inversión en tu futuro.</p>
-            <a class="btn btn-navy" data-wa-general data-wa-msg="Hola Andagana Corporación, me gustaría conocer las condiciones del financiamiento desde el 8,5% de interés." target="_blank" rel="noopener" data-icono="whatsapp">Consultar mi financiamiento</a>
-          </div>
-          <div class="financia-foto aparecer">
-            <img src="img/portada/financiamos-foto.jpg" width="632" height="715" loading="lazy" alt="Familia feliz frente a su nueva casa">
-          </div>
+        <div class="seccion-titulo aparecer">
+          <span class="eyebrow">Nuestros servicios</span>
+          <h2>Compra, vende y financia con acompañamiento</h2>
         </div>
         <div class="servicios">
           <div class="servicio aparecer">
             <span class="servicio-icono" data-icono="casa"></span>
-            <div><h3>Compra tu hogar</h3><p>Casas, departamentos, terrenos y locales con un plan de pago a tu medida.</p></div>
+            <div><h3>Compra tu hogar</h3><p>Casas, departamentos, terrenos y locales y te acompañamos a gestionar tu crédito.</p></div>
           </div>
           <div class="servicio aparecer">
             <span class="servicio-icono" data-icono="apreton"></span>
@@ -123,7 +200,7 @@
           </div>
           <div class="servicio aparecer">
             <span class="servicio-icono" data-icono="monedas"></span>
-            <div><h3>Financia tus proyectos</h3><p>Obtén el respaldo que necesitas para construir, ampliar o invertir.</p></div>
+            <div><h3>Asesoría de crédito</h3><p>Te orientamos para gestionar con entidades del sistema financiero el crédito que necesitas para comprar, construir o ampliar.</p></div>
           </div>
         </div>
       </div>
@@ -140,6 +217,7 @@
               <p>No necesitas pagar el 100% del valor de la propiedad de contado.</p>
             </div>
             <p class="quees-explica">Puedes adquirir tu propiedad aportando una <strong>entrada</strong> y <strong>financiar</strong> el valor restante mediante un crédito, pagando <strong>cuotas</strong> durante un plazo establecido.</p>
+            <p class="quees-aclara" data-icono="escudo"><span>El crédito lo otorga una <strong>entidad del sistema financiero</strong>. En Corporación Andagana te orientamos y te acompañamos en todo el trámite.</span></p>
           </div>
           <div class="quees-foto aparecer">
             <img src="img/portada/que-es-foto.jpg" width="486" height="768" loading="lazy" alt="Familia con las llaves de su nueva casa">
@@ -156,13 +234,13 @@
           <li class="paso">
             <span class="paso-icono" data-icono="banco"></span>
             <strong class="paso-nombre">Financiamiento</strong>
-            <p>El valor restante.</p>
+            <p>El valor restante, con un crédito de una entidad financiera.</p>
           </li>
           <li class="paso-signo flecha" aria-hidden="true">→</li>
           <li class="paso">
             <span class="paso-icono" data-icono="casa"></span>
             <strong class="paso-nombre">¡Tu propiedad!</strong>
-            <p>Pagas el financiamiento en cuotas según las condiciones aprobadas.</p>
+            <p>Pagas el crédito en cuotas a la entidad financiera, según las condiciones que te apruebe.</p>
           </li>
         </ol>
 
@@ -180,8 +258,9 @@
           <div>
             <span class="eyebrow">Catálogo</span>
             <h2>Propiedades en venta</h2>
-            <p>Encuentra la propiedad ideal y solicita tu financiamiento al instante.</p>
+            <p>Encuentra la propiedad ideal y recibe asesoría para tu financiamiento.</p>
           </div>
+          <button type="button" class="btn btn-borde-navy btn-pdf" id="btn-pdf-catalogo" data-icono="pdf">Descargar catálogo en PDF</button>
         </div>
 
         <form class="filtros" id="filtros" onsubmit="return false" aria-label="Filtros de búsqueda">
@@ -255,13 +334,13 @@
         <div>
           <span class="eyebrow" style="color:var(--silver-300)">Contáctanos</span>
           <h2>¿Listo para tu nuevo <span class="script">Hogar</span>?</h2>
-          <p>Escríbenos y un asesor te ayudará a elegir la propiedad y el plan de financiamiento que mejor se ajusta a ti.</p>
+          <p>Escríbenos y un asesor te ayudará a elegir la propiedad y te acompañará a gestionar tu financiamiento con la entidad financiera que mejor se ajuste a ti.</p>
           <a class="btn btn-wa" data-wa-general target="_blank" rel="noopener" data-icono="whatsapp">Escribir por WhatsApp</a>
         </div>
         <div class="contacto-tarjeta">
           <a class="fila" data-wa-general target="_blank" rel="noopener" data-icono="whatsapp"><div><small>WhatsApp</small><strong data-tel></strong></div></a>
           <a class="fila" href="#oficinas" data-icono="ubicacion"><div><small>Oficinas</small><strong>Ambato (matriz) y Quito</strong></div></a>
-          <div class="fila" data-icono="dinero"><div><small>Beneficio</small><strong>Financiamiento inmediato</strong></div></div>
+          <div class="fila" data-icono="dinero"><div><small>Beneficio</small><strong>Asesoría para tu financiamiento</strong></div></div>
           <div class="fila redes-fila">
             <div><small>Síguenos</small>
               <div class="redes">
@@ -295,7 +374,7 @@
         </div>
       </div>
     </div>
-    <div class="contenedor pie-legal"><span>© <span data-anio></span> Andagana Corporación. Todos los derechos reservados. · <button type="button" class="enlace-cookies" data-cookies>Preferencias de cookies</button></span><span class="contador-visitas" id="contador-visitas" hidden></span></div>
+    <div class="contenedor pie-legal"><span>© <span data-anio></span> Andagana Corporación. Todos los derechos reservados. · <a class="enlace-pie" href="proteccion-datos.html" target="_blank" rel="noopener">Protección de datos</a> · <button type="button" class="enlace-cookies" data-cookies>Preferencias de cookies</button></span><span class="contador-visitas" id="contador-visitas" hidden></span></div>
   </footer>
 
   <a class="wa-flotante" data-wa-general target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-icono="whatsapp"></a>
@@ -303,6 +382,8 @@
   <script src="data/empresa.js"></script>
   <script src="data/propiedades.js"></script>
   <script src="js/comun.js"></script>
+  <script src="js/pdf.js"></script>
   <script src="js/inicio.js"></script>
+  <script src="js/carrusel.js"></script>
 </body>
 </html>

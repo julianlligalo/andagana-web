@@ -28,7 +28,7 @@
     "1 departamento familiar"
   ],
   "viasAcceso": "Vías asfaltadas",
-  "descripcion": "Propiedad de 300 m² ubicada en el sector del Registro Civil. Cuenta con 1 local comercial, 1 departamento familiar y amplio garaje. Está ubicada en las calles Antonio Clavijo y José Ortega, a dos cuadras del Paseo Shopping.",
+  "descripcion": "Propiedad de 300 m² ubicada en el sector del Registro Civil. Cuenta con 1 local comercial, 1 departamento familiar y amplio garaje. Está ubicada a dos cuadras del Paseo Shopping.",
   "fotoPrincipal": "/img/propiedades/registro-civil-local/01.jpg",
   "galeria": [
     "/img/propiedades/registro-civil-local/02.jpg",
@@ -37,6 +37,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Paseo Shopping Ambato, Ambato, Tungurahua, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Local con departamento",
   "ordenCatalogo": 35,

@@ -41,6 +41,8 @@
   "mapaEnlace": "",
   "mapaTexto": "El Conde, Quito, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Casa rentera",
   "ordenCatalogo": 53,

@@ -27,7 +27,7 @@
     "6 departamentos"
   ],
   "viasAcceso": "Vías asfaltadas",
-  "descripcion": "Propiedad ubicada tras la Universidad Técnica de Ambato, en las calles León Febres Cordero y La Valle. A pocas cuadras del Mall de Los Andes, el Mercado Mayorista y el Polideportivo. Consta de 6 departamentos y garaje para 5 vehículos.",
+  "descripcion": "Propiedad ubicada tras la Universidad Técnica de Ambato. A pocas cuadras del Mall de Los Andes, el Mercado Mayorista y el Polideportivo. Consta de 6 departamentos y garaje para 5 vehículos.",
   "fotoPrincipal": "/img/propiedades/huachi-chico-uta-departamentos/01.jpg",
   "galeria": [
     "/img/propiedades/huachi-chico-uta-departamentos/02.jpg",
@@ -39,6 +39,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Universidad Técnica de Ambato, Huachi Chico, Ambato, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Edificio de departamentos",
   "ordenCatalogo": 26,

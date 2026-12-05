@@ -28,8 +28,8 @@
     "3 minidepartamentos",
     "1 local comercial"
   ],
-  "viasAcceso": "Calles Oe9A y S54B, línea de buses",
-  "descripcion": "Casa rentera ubicada en el sector de la Manuelita Sáenz - Quito, cerca del Camal Metropolitano, en las calles Oe9A y S54B. Cuenta con 1 departamento, 3 minidepartamentos y un local comercial. Cuenta con línea de buses y está cerca de todo lo que necesitas.",
+  "viasAcceso": "Línea de buses",
+  "descripcion": "Casa rentera ubicada en el sector de la Manuelita Sáenz - Quito, cerca del Camal Metropolitano. Cuenta con 1 departamento, 3 minidepartamentos y un local comercial. Cuenta con línea de buses y está cerca de todo lo que necesitas.",
   "fotoPrincipal": "/img/propiedades/quito-manuelita-saenz-rentera/01.jpg",
   "galeria": [
     "/img/propiedades/quito-manuelita-saenz-rentera/02.jpg",
@@ -41,6 +41,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Manuelita Sáenz, Quito, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Casa rentera",
   "ordenCatalogo": 48,

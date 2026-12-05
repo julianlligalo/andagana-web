@@ -41,6 +41,8 @@
   "mapaEnlace": "",
   "mapaTexto": "San Andrés, Guano, Chimborazo, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Casa unifamiliar",
   "ordenCatalogo": 30,

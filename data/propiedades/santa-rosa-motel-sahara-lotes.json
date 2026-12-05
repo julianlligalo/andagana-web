@@ -37,6 +37,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Santa Rosa, Ambato, Tungurahua, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Lotización",
   "ordenCatalogo": 10,

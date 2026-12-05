@@ -35,6 +35,8 @@
   "mapaEnlace": "",
   "mapaTexto": "La Magdalena, Huachi Chico, Ambato, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Lote",
   "ordenCatalogo": 2,

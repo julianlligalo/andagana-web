@@ -41,6 +41,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Ciudadela Ibarra, Quito, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Casa rentera",
   "ordenCatalogo": 56,

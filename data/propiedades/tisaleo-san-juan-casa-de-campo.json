@@ -36,6 +36,8 @@
   "mapaEnlace": "",
   "mapaTexto": "San Juan, Tisaleo, Tungurahua, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Casa de campo",
   "ordenCatalogo": 12,

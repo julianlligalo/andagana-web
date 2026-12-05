@@ -28,7 +28,7 @@
     "1 suite"
   ],
   "viasAcceso": "Vías asfaltadas",
-  "descripcion": "Propiedad ubicada tras el Mall de Los Andes, en las calles Manuel Isaías Sánchez y José Rodríguez Labandera. A pocas cuadras del Municipio de Ambato y de la Universidad Técnica de Ambato. Consta de 3 departamentos, 1 suite y garaje para 5 vehículos.",
+  "descripcion": "Propiedad ubicada tras el Mall de Los Andes. A pocas cuadras del Municipio de Ambato y de la Universidad Técnica de Ambato. Consta de 3 departamentos, 1 suite y garaje para 5 vehículos.",
   "fotoPrincipal": "/img/propiedades/mall-de-los-andes-departamentos/01.jpg",
   "galeria": [
     "/img/propiedades/mall-de-los-andes-departamentos/02.jpg",
@@ -40,6 +40,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Mall de los Andes, Ambato, Tungurahua, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Edificio de departamentos",
   "ordenCatalogo": 25,

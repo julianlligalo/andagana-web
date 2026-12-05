@@ -65,9 +65,9 @@
   function ordenar(lista) {
     const val = (v, alto) => (v == null ? (alto ? Infinity : -Infinity) : v);
     const precio = p => (sinPrecio(p) ? null : p.precio);
-    // Recomendadas: destacadas primero, luego disponibles, reservadas y vendidas;
+    // Recomendadas: destacadas primero, luego disponibles, separadas y vendidas;
     // dentro de cada grupo, las nuevas (sin orden de catálogo) y luego el orden del catálogo.
-    const peso = p => (p.destacada ? 0 : 10) + ({ disponible: 0, reservada: 1, vendida: 2 }[p.estado] || 0);
+    const peso = p => (p.destacada ? 0 : 10) + ({ disponible: 0, separada: 1, vendida: 2 }[p.estado] || 0);
     const l = lista.slice().sort((a, b) => peso(a) - peso(b) || val(a.orden, false) - val(b.orden, false));
     switch (estado.orden) {
       case "precio-asc": l.sort((a, b) => val(precio(a), true) - val(precio(b), true)); break;
@@ -89,6 +89,8 @@
     $("cuenta").innerHTML = "<strong>" + lista.length + "</strong> " + (lista.length === 1 ? "propiedad encontrada" : "propiedades encontradas");
     const hayFiltros = Object.keys(estado).some(k => k !== "orden" && estado[k]);
     $("btn-limpiar").style.visibility = hayFiltros ? "visible" : "hidden";
+    ultimaLista = lista;
+    $("btn-pdf-catalogo").disabled = !lista.length;
     guardarURL();
   }
 
@@ -149,6 +151,25 @@
     const f = $("filtros");
     const abierto = f.classList.toggle("abierto");
     $("btn-filtros").setAttribute("aria-expanded", abierto);
+  });
+
+  // ---------- Catálogo en PDF (respeta los filtros activos) ----------
+  let ultimaLista = [];
+  function resumenFiltros() {
+    const partes = [];
+    const dinero = v => "$" + Number(v).toLocaleString("es-EC");
+    if (estado.tipo) partes.push((TIPOS[estado.tipo] || {}).plural || estado.tipo);
+    if (estado.canton) partes.push(estado.canton);
+    if (estado.sector) partes.push(estado.sector);
+    if (estado.buscar) partes.push("«" + estado.buscar + "»");
+    if (estado.pmin || estado.pmax) partes.push("Precio " + (estado.pmin ? "desde " + dinero(estado.pmin) + " " : "") + (estado.pmax ? "hasta " + dinero(estado.pmax) : "").trim());
+    if (estado.amin || estado.amax) partes.push("Terreno " + (estado.amin ? "desde " + estado.amin + " m² " : "") + (estado.amax ? "hasta " + estado.amax + " m²" : "").trim());
+    return partes.join(" · ");
+  }
+  $("btn-pdf-catalogo").addEventListener("click", e => {
+    // solo Disponibles (la web ya solo recibe propiedades Disponibles y autorizadas)
+    const lista = ultimaLista.filter(p => (p.estado || "disponible") === "disponible");
+    if (lista.length) window.AG_PDF.catalogo(lista, resumenFiltros(), e.currentTarget);
   });
 
   iniciarComun();

@@ -35,8 +35,10 @@ En el celular, el menú se abre con el botón ☰.
 ## 2. Cómo agregar una propiedad paso a paso
 
 1. Entra a **Propiedades** y toca «Add an entry» (Agregar).
-2. Llena los datos. Los campos marcados como obligatorios son Código, Título, Tipo, Operación, Cantón, Oficina, Estado y Foto principal.
+2. Llena los datos. Los campos marcados como obligatorios son Código, Título, Tipo, Operación, Cantón, Oficina, Estado, **Autorización escrita del propietario**, **Fecha del encargo** y Foto principal.
    - **Código**: el del catálogo, por ejemplo `00025CE`. Debe ser único.
+   - **Autorización escrita del propietario para publicar**: elige **Sí** solo si el propietario firmó el encargo o contrato de comercialización. Con **No**, la propiedad se guarda en el panel pero **no aparece** en la página, en el feed de Facebook ni en el catálogo de Meta.
+   - **Fecha del encargo**: el día en que el propietario firmó. Las 56 propiedades que ya estaban se marcaron con autorización «Sí» pero sin fecha: complétala la próxima vez que edites cada una (el panel la pide al guardar).
    - **Oficina responsable**: el botón de WhatsApp de la propiedad irá al número de esa oficina.
      - Ambato: 099 267 4556
      - Quito: 096 182 3598
@@ -61,24 +63,44 @@ En el celular, el menú se abre con el botón ☰.
 
 ---
 
-## 3. Cómo marcarla como vendida (o reservada)
+## 3. Estados: Disponible, Separada y Vendida
+
+| Estado | ¿Se ve en la página y en los feeds? |
+|---|---|
+| **Disponible** (y autorización «Sí») | Sí |
+| **Separada** | No |
+| **Vendida** | No |
+| Cualquier estado con autorización «No» | No |
+
+Para cambiarlo:
 
 1. Abre la propiedad en **Propiedades**.
-2. En **Estado**, elige **Vendida** o **Reservada**.
+2. En **Estado**, elige **Separada** o **Vendida**.
 3. Toca «Save».
 
-En 1 a 2 minutos la página muestra:
+En 1 a 2 minutos la propiedad desaparece de la página, del catálogo en PDF, del feed RSS (Facebook) y del catálogo de Meta. Si alguien abre un enlace antiguo, ve el aviso **«Esta propiedad ya no está disponible»**, 3 propiedades parecidas y un botón de WhatsApp.
 
-- una franja **VENDIDA** (roja) o **RESERVADA** (dorada) sobre la foto;
-- las vendidas, al final de la lista.
+La propiedad sigue guardada en el panel: si la separación se cae, vuelve a ponerla en **Disponible**. No hace falta borrarla. «Delete» la borra para siempre.
 
-El botón de WhatsApp de una propiedad vendida invita al cliente a pedir opciones similares.
-
-Si prefieres quitarla de la página por completo, ábrela y bórrala con «Delete». Ten en cuenta que se borra para siempre del panel. Marcarla como vendida es más seguro.
+En **⚠️ Revisión de errores** hay una lista de las propiedades que no se muestran y el motivo.
 
 ---
 
-## 4. Cómo dar acceso a otro asesor
+## 4. Qué se publica y qué NO
+
+**Nunca** escribas en ningún campo (título, descripción, características, vías de acceso…):
+
+- el nombre, cédula, teléfono o correo del propietario;
+- la dirección exacta (por ejemplo, «en las calles X y Y» o el número de casa). Usa el sector o una referencia general («a dos cuadras del parque central»);
+- la clave catastral.
+
+La página muestra el mapa **del sector**, no la ubicación exacta. Aun así, todo lo que se guarda en el panel queda en GitHub, que es **público**: por eso esos datos no deben escribirse en el panel en absoluto. Guárdalos en el expediente de la oficina.
+
+Si el sistema detecta en el texto algo que parece un teléfono, una cédula, un correo, una intersección de calles o la clave catastral, aparece un aviso en **⚠️ Revisión de errores** para que lo borres.
+
+---
+
+## 5. Cómo dar acceso a otro asesor
 
 **Opción A: con su correo (recomendada, no necesita GitHub)**
 
@@ -108,3 +130,16 @@ Para **quitar el acceso**, borra al asesor de la misma lista de colaboradores do
   - El dueño también recibe el aviso en GitHub, en la pestaña **Issues**.
 - **Guardé y no veo el cambio**: espera 2 minutos y recarga la página. En el celular, desliza hacia abajo para recargar.
 - **Datos generales** como el WhatsApp principal, las oficinas y las redes sociales no se editan en el panel. Están en el archivo `data/empresa.js`.
+
+---
+
+## Formularios y feeds (para saber dónde llega cada cosa)
+
+- **Publica tu propiedad** (`publicar.html`) y **Recomienda y gana** (`recomendar.html`) se envían por WhatsApp en dos pasos: primero al 099 267 4556 y luego una copia al 098 201 1648. No se guardan en ningún servidor.
+- **Feed RSS** para Facebook: `https://julianlligalo.github.io/andagana-web/feed.xml`
+- **Catálogo de Meta** (Facebook/Instagram): `https://julianlligalo.github.io/andagana-web/feed-meta.xml`. Meta exige precio, así que las propiedades con «Consultar precio» no entran en este catálogo.
+- Los dos feeds y la página muestran solo propiedades **Disponibles con autorización «Sí»**.
+- **Política de protección de datos**: `https://julianlligalo.github.io/andagana-web/proteccion-datos.html`. Direcciones cortas que llevan a la misma página:
+  - `/datos` (la usa el código QR `img/qr-proteccion-datos.png` para contratos e impresos);
+  - `/politica-de-privacidad` (para pegar en los formularios de anuncios de Facebook e Instagram).
+  - El correo para temas de datos personales se pone en `data/empresa.js` (`correoDatos`). Mientras esté vacío, la página solo ofrece el WhatsApp.

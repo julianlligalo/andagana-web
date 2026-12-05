@@ -18,7 +18,8 @@ $utf8 = New-Object System.Text.UTF8Encoding $false
 $carpeta = Join-Path $Raiz "data/propiedades"
 $TIPOS = @("casa", "terreno", "departamento", "local", "casa-rentera", "otro")
 $OFICINAS = @("ambato", "quito")            # deben coincidir con data/empresa.js
-$ESTADOS = @("disponible", "reservada", "vendida")
+$ESTADOS = @("disponible", "separada", "vendida")   # "reservada" (nombre antiguo) se convierte en "separada"
+$NOTA_TASA = "*Tasa referencial de entidades del sistema financiero con las que gestionamos créditos. Sujeta a análisis y aprobación de la entidad. Corporación Andagana no otorga créditos; brinda asesoría y acompañamiento."
 $OPERACIONES = @("venta", "arriendo")
 $SITIO = "https://julianlligalo.github.io/andagana-web/"   # dirección pública (para el feed RSS)
 $NOMBRES_TIPO = @{ casa = "Casa"; terreno = "Terreno"; departamento = "Departamento"; local = "Local"; "casa-rentera" = "Casa rentera"; otro = "Propiedad" }
@@ -168,6 +169,11 @@ foreach ($f in $validos) {
     $o | Add-Member -NotePropertyName fechaPublicacion -NotePropertyValue $HOY.ToString("yyyy-MM-dd") -Force
     $porCambiar[$f.Name] = $true
   }
+  # el estado "Reservada" ahora se llama "Separada" (se conserva todo lo demás)
+  if ((Get-Texto $o "estado").ToLower() -eq "reservada") {
+    $o.estado = "separada"
+    $porCambiar[$f.Name] = $true
+  }
 }
 # los guid existentes se respetan; si dos archivos comparten uno (p. ej. una copia), el más antiguo lo conserva
 $orden = $validos | Sort-Object @{ e = { Get-Fecha $leidos[$_.Name] "fechaPublicacion" } }, @{ e = { $n = Get-Numero $leidos[$_.Name] "ordenCatalogo"; if ($null -eq $n) { [double]::MaxValue } else { $n } } }, Name
@@ -255,14 +261,44 @@ foreach ($f in $archivos) {
     caracteristicas = @($caract)
     descripcion = Get-Texto $o "descripcion"
     fotos = @($fotos)
-    mapaEnlace = Get-Texto $o "mapaEnlace"; mapaTexto = Get-Texto $o "mapaTexto"
+    # el enlace de Google Maps es solo interno: la web nunca muestra la ubicación exacta
+    mapaTexto = Get-Texto $o "mapaTexto"
     orden = (Get-Numero $o "ordenCatalogo")
     fechaPublicacion = (Get-Fecha $o "fechaPublicacion").ToString("yyyy-MM-dd")
     guid = Get-Texto $o "guid"
   }
   if (-not $p.canton) { Add-Error $rel "«$titulo» no tiene cantón." }
   if ($p.fotos.Count -eq 0) { Add-Error $rel "«$titulo» no tiene fotos." }
+
+  # Datos privados que nunca deben salir en la web (se avisa para que se corrijan)
+  $textoPublico = "$titulo $($p.descripcion) $($p.viasAcceso) $($p.garajeDetalle) $($caract -join ' ')"
+  if ($textoPublico -match '(?<!\d)0?9\d{8}(?!\d)|(?<!\d)\d{10}(?!\d)|(?<!\d)\d{3}[ .-]\d{3}[ .-]\d{4}(?!\d)') { Add-Error $rel "«$titulo»: el texto parece tener un teléfono o un número de cédula. Bórralo: la web nunca debe mostrar datos del propietario." }
+  if ($textoPublico -match '[\w.+-]+@[\w-]+\.[\w.]+') { Add-Error $rel "«$titulo»: el texto tiene un correo electrónico. Bórralo: la web nunca debe mostrar datos del propietario." }
+  if ($textoPublico -match '(?i)clave\s+catastral|catastro\s*n') { Add-Error $rel "«$titulo»: el texto menciona la clave catastral. Bórrala de la descripción." }
+  if ($textoPublico -match '(?-i)\b[Cc]alles?\s+[A-ZÁÉÍÓÚÑ0-9][^\s,.;]*(\s+[^\s,.;]+){0,4}\s+y\s+(calle\s+)?[A-ZÁÉÍÓÚÑ0-9]|(?i)\bav(enida|\.)?\s+[^,.;]{2,40}\s+y\s+calle\b') { Add-Error $rel "«$titulo»: la descripción parece dar la dirección exacta (una intersección de calles). Deja solo el sector o una referencia general." }
+
+  # Publicación: solo "Disponible" y con autorización escrita del propietario
+  $autorizada = @("si", "sí", "true", "yes") -contains (Get-Texto $o "autorizacion").ToLower()
+  $fechaEncargo = Get-Fecha $o "fechaEncargo"
+  $p.Add("_rel", $rel)
+  $p.Add("_publica", ($estado -eq "disponible" -and $autorizada))
+  $p.Add("_motivo", $(if (-not $autorizada) { "sin autorización escrita del propietario" } elseif ($estado -ne "disponible") { "estado «$estado»" } else { "" }))
+  $p.Add("_sinFechaEncargo", ($null -eq $fechaEncargo))
   [void]$propiedades.Add($p)
+}
+
+# Datos internos que nunca salen a la web
+function Get-Publico($p) {
+  $r = [ordered]@{}
+  foreach ($k in $p.Keys) { if (-not "$k".StartsWith("_")) { $r[$k] = $p[$k] } }
+  return $r
+}
+$publicas = @($propiedades | Where-Object { $_._publica })
+$retiradas = @($propiedades | Where-Object { -not $_._publica })
+$sinFecha = @($publicas | Where-Object { $_._sinFechaEncargo })
+if ($sinFecha.Count) {
+  $lista = ($sinFecha | ForEach-Object { if ($_.codigo) { $_.codigo } else { $_.id } }) -join ", "
+  Add-Error "data/propiedades" "$($sinFecha.Count) propiedad(es) publicada(s) no tienen «Fecha del encargo». Complétala la próxima vez que edites cada una: $lista."
 }
 
 # Códigos repetidos
@@ -274,11 +310,14 @@ $propiedades | Where-Object { $_.codigo } | Group-Object { $_.codigo.ToUpper() }
 # ---------- Salida para la página ----------
 $js = "/* ARCHIVO GENERADO AUTOMÁTICAMENTE. No lo edites a mano:`n" +
       "   las propiedades se editan en el panel (Pages CMS) o en data/propiedades/*.json,`n" +
-      "   y este archivo se vuelve a crear con scripts/construir-datos.ps1. */`n" +
-      "window.PROPIEDADES = " + (ConvertTo-JsonTexto @($propiedades)) + ";`n"
+      "   y este archivo se vuelve a crear con scripts/construir-datos.ps1.`n" +
+      "   Solo contiene las propiedades publicables (Disponibles y con autorización firmada).`n" +
+      "   PROPIEDADES_RETIRADAS solo lleva lo mínimo para sugerir similares si alguien abre un enlace antiguo. */`n" +
+      "window.PROPIEDADES = " + (ConvertTo-JsonTexto @($publicas | ForEach-Object { Get-Publico $_ })) + ";`n" +
+      "window.PROPIEDADES_RETIRADAS = " + (ConvertTo-JsonTexto @($retiradas | ForEach-Object { [ordered]@{ id = $_.id; tipo = $_.tipo; canton = $_.canton; operacion = $_.operacion } })) + ";`n"
 [IO.File]::WriteAllText((Join-Path $Raiz "data/propiedades.js"), $js, $utf8)
 
-# ---------- Feed RSS (feed.xml): solo propiedades disponibles, de la más reciente a la más antigua ----------
+# ---------- Feed RSS (feed.xml): solo propiedades disponibles y autorizadas, de la más reciente a la más antigua ----------
 function Format-Miles($n, [string]$formato = "#,0") {
   # 1234567.5 -> "1.234.567,5" (formato de Ecuador)
   return ([double]$n).ToString($formato, [Globalization.CultureInfo]::InvariantCulture).Replace(",", "§").Replace(".", ",").Replace("§", ".")
@@ -302,7 +341,7 @@ function Get-Resumen([string]$texto, [int]$max = 260) {
 $fmtFecha = { param($d) $d.AddHours(8).ToString("ddd, dd MMM yyyy HH:mm:ss", [Globalization.CultureInfo]::InvariantCulture) + " -0500" }
 $tiposMime = @{ ".jpg" = "image/jpeg"; ".jpeg" = "image/jpeg"; ".png" = "image/png"; ".webp" = "image/webp" }
 
-$enFeed = @($propiedades | Where-Object { $_.estado -eq "disponible" } |
+$enFeed = @($publicas |
   Sort-Object @{ e = { [DateTime]::ParseExact($_.fechaPublicacion, "yyyy-MM-dd", $null) }; Descending = $true },
               @{ e = { if ($null -eq $_.orden) { -1 } else { $_.orden } }; Descending = $false })
 
@@ -317,7 +356,7 @@ $x.WriteAttributeString("xmlns", "atom", $null, "http://www.w3.org/2005/Atom")
 $x.WriteStartElement("channel")
 $x.WriteElementString("title", "Andagana Corporación – Propiedades disponibles")
 $x.WriteElementString("link", $SITIO)
-$x.WriteElementString("description", "Casas, terrenos, departamentos y locales en venta con financiamiento. Financiamos oportunidades, entregamos hogares.")
+$x.WriteElementString("description", "Casas, terrenos, departamentos y locales en venta, con asesoría para tu financiamiento. Financiamos oportunidades, entregamos hogares.")
 $x.WriteElementString("language", "es-EC")
 $ultima = if ($enFeed.Count) { [DateTime]::ParseExact($enFeed[0].fechaPublicacion, "yyyy-MM-dd", $null) } else { $HOY }
 $x.WriteElementString("lastBuildDate", (& $fmtFecha $ultima))
@@ -356,15 +395,16 @@ foreach ($p in $enFeed) {
   if ($amb.Count) { [void]$lineas.Add("🛏️ " + ($amb -join " · ")) }
   if ($p.caracteristicas.Count) { [void]$lineas.Add("✅ " + (@($p.caracteristicas | Select-Object -First 8) -join " · ")) }
   [void]$lineas.Add("💰 " + $(if ($p.precioEspecial -and -not $p.consultarPrecio) { "Precio especial: " } else { "Precio: " }) + $precio)
-  if ($p.financiamiento) { [void]$lineas.Add("🏦 Financiamiento desde el 8,5%*") }
+  if ($p.financiamiento) { [void]$lineas.Add("🏦 Te ayudamos a financiar tu propiedad – tasas desde el 8,5%*") }
   [void]$lineas.Add("📲 WhatsApp: $($wa.visible) → https://wa.me/$($wa.numero)")
   [void]$lineas.Add("🔗 Fotos y detalles: $enlace")
   if ($p.codigo) { [void]$lineas.Add("Código: $($p.codigo)") }
-  if ($p.financiamiento) { [void]$lineas.Add(""); [void]$lineas.Add("*Tasa referencial desde el 8,5% anual. Sujeta a análisis, aprobación del crédito y condiciones vigentes.") }
+  if ($p.financiamiento) { [void]$lineas.Add(""); [void]$lineas.Add($NOTA_TASA) }
 
   $x.WriteStartElement("item")
   $x.WriteElementString("title", $titulo)
   $x.WriteElementString("link", $enlace)
+  $p["_desc"] = ($lineas -join "`n"); $p["_titulo"] = $titulo; $p["_enlace"] = $enlace
   $x.WriteElementString("description", ($lineas -join "`n"))
   $x.WriteStartElement("guid"); $x.WriteAttributeString("isPermaLink", "false"); $x.WriteString($p.guid); $x.WriteEndElement()
   $x.WriteElementString("pubDate", (& $fmtFecha ([DateTime]::ParseExact($p.fechaPublicacion, "yyyy-MM-dd", $null))))
@@ -385,6 +425,48 @@ $x.WriteEndElement(); $x.WriteEndElement(); $x.WriteEndDocument(); $x.Flush(); $
 [IO.File]::WriteAllBytes($feedRuta, $ms.ToArray())
 Write-Host "Feed RSS: $($enFeed.Count) propiedades disponibles en feed.xml"
 
+# ---------- Feed de Meta (feed-meta.xml): catálogo para Facebook/Instagram ----------
+# Mismas reglas que el feed RSS (solo Disponibles y autorizadas). Meta exige precio:
+# las propiedades con «Consultar precio» no entran en este catálogo.
+$G = "http://base.google.com/ns/1.0"
+$enMeta = @($enFeed | Where-Object { -not $_.consultarPrecio -and $null -ne $_.precio })
+$ms2 = New-Object System.IO.MemoryStream
+$x = [System.Xml.XmlWriter]::Create($ms2, $cfg)
+$x.WriteStartDocument()
+$x.WriteStartElement("rss"); $x.WriteAttributeString("version", "2.0")
+$x.WriteAttributeString("xmlns", "g", $null, $G)
+$x.WriteStartElement("channel")
+$x.WriteElementString("title", "Andagana Corporación – Catálogo de propiedades")
+$x.WriteElementString("link", $SITIO)
+$x.WriteElementString("description", "Propiedades disponibles de Corporación Andagana, con asesoría para tu financiamiento.")
+foreach ($p in $enMeta) {
+  $tipoNombre = $NOMBRES_TIPO[$p.tipo]
+  $lugar = if ($p.sector -and $p.sector -ne $p.canton -and $p.canton) { "$($p.sector), $($p.canton)" } elseif ($p.sector) { $p.sector } else { $p.canton }
+  $x.WriteStartElement("item")
+  $x.WriteElementString("id", $G, $p.guid)
+  $titulo = "$tipoNombre" + $(if ($p.operacion -eq "arriendo") { " en arriendo" } else { " en venta" }) + " en $lugar"
+  $x.WriteElementString("title", $G, $(if ($titulo.Length -gt 150) { $titulo.Substring(0, 150) } else { $titulo }))
+  $x.WriteElementString("description", $G, $p._desc)
+  $x.WriteElementString("link", $G, $p._enlace)
+  $urls = @($p.fotos | ForEach-Object { if ($_ -match '^(https?:)?//') { $_ } else { $SITIO + ((($_ -split '/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/') } })
+  if ($urls.Count) { $x.WriteElementString("image_link", $G, $urls[0]) }
+  foreach ($u in @($urls | Select-Object -Skip 1 -First 9)) { $x.WriteElementString("additional_image_link", $G, $u) }
+  $x.WriteElementString("availability", $G, "in stock")
+  $x.WriteElementString("condition", $G, "new")
+  $x.WriteElementString("price", $G, ([double]$p.precio).ToString("0.00", [Globalization.CultureInfo]::InvariantCulture) + " USD")
+  $x.WriteElementString("brand", $G, "Corporación Andagana")
+  $x.WriteElementString("product_type", $G, ((@($tipoNombre, $p.provincia, $p.canton) | Where-Object { $_ }) -join " > "))
+  $x.WriteElementString("custom_label_0", $G, $tipoNombre)
+  if ($p.canton) { $x.WriteElementString("custom_label_1", $G, $p.canton) }
+  $x.WriteElementString("custom_label_2", $G, $p.oficina)
+  $x.WriteElementString("custom_label_3", $G, $p.operacion)
+  if ($p.codigo) { $x.WriteElementString("custom_label_4", $G, $p.codigo) }
+  $x.WriteEndElement()
+}
+$x.WriteEndElement(); $x.WriteEndElement(); $x.WriteEndDocument(); $x.Flush(); $x.Close()
+[IO.File]::WriteAllBytes((Join-Path $Raiz "feed-meta.xml"), $ms2.ToArray())
+Write-Host "Feed de Meta: $($enMeta.Count) propiedades en feed-meta.xml ($($enFeed.Count - $enMeta.Count) sin precio no incluidas)"
+
 # ---------- Informe de revisión ----------
 $md = New-Object System.Text.StringBuilder
 [void]$md.AppendLine("# Revisión de propiedades")
@@ -392,16 +474,24 @@ $md = New-Object System.Text.StringBuilder
 [void]$md.AppendLine("Este archivo se actualiza solo cada vez que se guardan cambios. No hace falta editarlo.")
 [void]$md.AppendLine("")
 if ($errores.Count -eq 0) {
-  [void]$md.AppendLine("✅ **Todo en orden.** $($propiedades.Count) propiedades publicadas, sin errores.")
+  [void]$md.AppendLine("✅ **Todo en orden.** $($publicas.Count) propiedades publicadas, sin errores.")
 } else {
   [void]$md.AppendLine("⚠️ **Hay $($errores.Count) aviso(s) por corregir.** La página sigue funcionando: las propiedades con problemas se muestran de forma segura hasta que se corrijan.")
   [void]$md.AppendLine("")
   foreach ($e in $errores) { [void]$md.AppendLine("- **$($e.archivo)** — $($e.mensaje)") }
 }
+if ($retiradas.Count) {
+  [void]$md.AppendLine("")
+  [void]$md.AppendLine("## Propiedades que NO se muestran en la web ($($retiradas.Count))")
+  [void]$md.AppendLine("")
+  [void]$md.AppendLine("No es un error: solo se publican las «Disponibles» con autorización firmada.")
+  [void]$md.AppendLine("")
+  foreach ($r in $retiradas) { [void]$md.AppendLine("- **$($r.titulo)**" + $(if ($r.codigo) { " ($($r.codigo))" } else { "" }) + " — $($r._motivo)") }
+}
 $informe = $md.ToString()
 [IO.File]::WriteAllText((Join-Path $Raiz "REVISION-PROPIEDADES.md"), $informe, $utf8)
 
-Write-Host "Propiedades publicadas: $($propiedades.Count) · Avisos: $($errores.Count)"
+Write-Host "Propiedades publicadas: $($publicas.Count) de $($propiedades.Count) · Avisos: $($errores.Count)"
 foreach ($e in $errores) {
   Write-Host " - $($e.archivo): $($e.mensaje)"
   if ($env:GITHUB_ACTIONS) { Write-Host "::warning file=$($e.archivo)::$($e.mensaje)" }

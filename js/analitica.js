@@ -10,6 +10,9 @@
      ver_propiedad   -> cada vez que se abre la ficha de una propiedad
      usar_filtro     -> cada cambio en los filtros del listado
      clic_como_llegar-> clic en "Cómo llegar" de una oficina
+     clic_carrusel   -> clic en el botón de una diapositiva de la portada
+                        (diapositiva: navidad, proximo_capitulo, financiamiento,
+                         recomienda_y_gana, publica_tu_propiedad, que_es_financiamiento)
      recomendacion_paso_1 -> "Enviar recomendación" (WhatsApp principal)
      recomendacion_paso_2 -> "Enviar copia al asesor" (WhatsApp del asesor)
                         Solo se envía tipo, cantón y operación: nunca nombres ni celulares.
@@ -59,8 +62,9 @@
     [".barra-movil", "barra_movil"],
     [".precio-caja", "ficha_precio"],
     [".rec-estado", "recomendar_copia_asesor"],
+    [".rec-colaborador", "bloque_colaborador"],
     [".recomendar", "pagina_recomendar"],
-    [".banner", "portada"],
+    [".carrusel", "carrusel"],
     ["#oficinas", "seccion_oficinas"],
     ["#financiamiento", "seccion_financiamiento"],
     ["#como-funciona", "seccion_como_funciona"],
@@ -68,6 +72,8 @@
     [".pie", "pie_pagina"]
   ];
   function origen(el) {
+    var diapo = el.closest(".diapo[data-diapo]");
+    if (diapo) return "carrusel_" + diapo.getAttribute("data-diapo");
     for (var i = 0; i < ORIGENES.length; i++) {
       if (el.closest(ORIGENES[i][0])) return ORIGENES[i][1];
     }
@@ -82,12 +88,21 @@
       evento("clic_como_llegar", { oficina: of ? of.getAttribute("data-oficina") : "", ubicacion_boton: origen(ruta) });
       return;
     }
+    // Botón de una diapositiva del carrusel de la portada
+    var bd = e.target.closest("[data-diapo-boton]");
+    if (bd) {
+      var d = bd.closest("[data-diapo]");
+      evento("clic_carrusel", {
+        diapositiva: d ? d.getAttribute("data-diapo") : "",
+        texto_boton: (bd.textContent || "").trim().slice(0, 60)
+      });
+    }
     var a = e.target.closest('a[href*="wa.me/"]');
     if (!a) return;
     var p = window.AG_PROPIEDAD; // la fija propiedad.js en la ficha
     var datos = {
       ubicacion_boton: origen(a),
-      pagina: p ? "ficha" : (document.body.classList.contains("pagina-recomendar") ? "recomendar" : "inicio"),
+      pagina: p ? "ficha" : (document.body.classList.contains("pagina-recomendar") ? "recomendar" : document.body.classList.contains("pagina-publicar") ? "publicar" : document.body.classList.contains("pagina-datos") ? "proteccion_datos" : "inicio"),
       texto_boton: (a.textContent || "").trim().slice(0, 60) || "WhatsApp"
     };
     var oficina = a.closest("[data-oficina]");

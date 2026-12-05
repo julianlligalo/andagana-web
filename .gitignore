@@ -2,3 +2,7 @@ Foto.pdf
 *.pdf
 .claude/
 
+
+# Documentos internos (no se publican: el repositorio y la web son públicos)
+*.docx
+~$*

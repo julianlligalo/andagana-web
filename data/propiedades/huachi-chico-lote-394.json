@@ -27,7 +27,7 @@
     "Línea de buses a pocos minutos"
   ],
   "viasAcceso": "Vía Manuela Sáenz, vías asfaltadas",
-  "descripcion": "Lote de 394 m² ubicado en Huachi Chico, en las calles Legarda y Gabriel Mogrovejo, junto a la Unidad Educativa Juan Pablo II. Cuenta con todos los servicios básicos, vías asfaltadas y línea de buses a pocos minutos.",
+  "descripcion": "Lote de 394 m² ubicado en Huachi Chico, junto a la Unidad Educativa Juan Pablo II. Cuenta con todos los servicios básicos, vías asfaltadas y línea de buses a pocos minutos.",
   "fotoPrincipal": "/img/propiedades/huachi-chico-lote-394/01.jpg",
   "galeria": [
     "/img/propiedades/huachi-chico-lote-394/02.jpg",
@@ -36,6 +36,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Unidad Educativa Juan Pablo II, Huachi Chico, Ambato, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Lote",
   "ordenCatalogo": 23,

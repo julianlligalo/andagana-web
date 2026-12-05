@@ -39,6 +39,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Camal Metropolitano, Quito, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Casa unifamiliar",
   "ordenCatalogo": 55,

@@ -31,9 +31,9 @@ content:
       field: false
     view:
       primary: titulo
-      fields: [titulo, codigo, estado, destacada, canton, oficina]
+      fields: [titulo, codigo, estado, autorizacion, destacada, canton, oficina]
       search: [titulo, codigo, canton, sector]
-      sort: [titulo, codigo, estado, canton]
+      sort: [titulo, codigo, estado, autorizacion, canton]
       default:
         sort: titulo
         order: asc
@@ -103,7 +103,7 @@ content:
       - name: mapaEnlace
         label: Enlace de Google Maps
         type: string
-        description: "En Google Maps busca el lugar, toca «Compartir» y pega aquí el enlace. Si lo dejas vacío, el mapa muestra el sector."
+        description: "Opcional. La página NO lo muestra (solo enseña el mapa del sector), pero los datos del panel quedan guardados en GitHub, que es público: no pegues la ubicación exacta de la casa, solo una referencia del sector."
         pattern:
           regex: "^$|^https?://\\S+$"
           message: "Pega un enlace completo que empiece con https://"
@@ -129,7 +129,7 @@ content:
         type: boolean
         default: true
       - name: financiamiento
-        label: "Etiqueta «Financiamiento inmediato»"
+        label: "Etiqueta «Asesoría para tu financiamiento»"
         type: boolean
         default: true
 
@@ -206,7 +206,7 @@ content:
       - name: descripcion
         label: Descripción
         type: text
-        description: "Texto completo que se verá en la ficha de la propiedad."
+        description: "Texto que se verá en la ficha. NUNCA escribas aquí el nombre, cédula, teléfono o correo del propietario, la dirección exacta ni la clave catastral."
 
       # ---------- Fotos ----------
       - name: fotoPrincipal
@@ -229,12 +229,26 @@ content:
         type: select
         required: true
         default: disponible
-        description: "Reservada o Vendida muestra una franja sobre la foto."
+        description: "Solo las «Disponibles» con autorización firmada se ven en la página y en los feeds. «Separada» o «Vendida» la retira de la web."
         options:
           values:
             - { name: disponible, label: Disponible }
-            - { name: reservada, label: Reservada }
+            - { name: separada, label: Separada }
             - { name: vendida, label: Vendida }
+      - name: autorizacion
+        label: "Autorización escrita del propietario para publicar (encargo/contrato firmado)"
+        type: select
+        required: true
+        description: "Elige «Sí» solo si el propietario firmó el encargo o contrato de comercialización. Con «No», la propiedad NO se publica en la web ni en los feeds."
+        options:
+          values:
+            - { name: si, label: "Sí, está firmada" }
+            - { name: "no", label: "No" }
+      - name: fechaEncargo
+        label: Fecha del encargo
+        type: date
+        required: true
+        description: "Fecha en que el propietario firmó el encargo o contrato."
       - name: destacada
         label: Destacada
         type: boolean

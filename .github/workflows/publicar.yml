@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "andagana-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A img data/propiedades.js data/propiedades REVISION-PROPIEDADES.md feed.xml
+          git add -A img data/propiedades.js data/propiedades REVISION-PROPIEDADES.md feed.xml feed-meta.xml
           if git diff --cached --quiet; then
             echo "Sin cambios que guardar."
           else

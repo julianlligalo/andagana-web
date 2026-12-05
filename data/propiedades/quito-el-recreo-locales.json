@@ -29,7 +29,7 @@
     "Línea de buses y Ecovía"
   ],
   "viasAcceso": "A una cuadra de la Av. Vicente Maldonado",
-  "descripcion": "Casa rentera con dos departamentos y tres locales comerciales. Ubicada en las calles José Peralta y Palmira, a dos minutos del Centro Comercial El Recreo. A una cuadra de la Av. Vicente Maldonado, línea de buses y Ecovía.",
+  "descripcion": "Casa rentera con dos departamentos y tres locales comerciales. Ubicada a dos minutos del Centro Comercial El Recreo. A una cuadra de la Av. Vicente Maldonado, línea de buses y Ecovía.",
   "fotoPrincipal": "/img/propiedades/quito-el-recreo-locales/01.jpg",
   "galeria": [
     "/img/propiedades/quito-el-recreo-locales/02.jpg",
@@ -38,6 +38,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Centro Comercial El Recreo, Quito, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Casa rentera",
   "ordenCatalogo": 44,

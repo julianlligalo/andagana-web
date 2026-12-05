@@ -28,6 +28,8 @@
     escudo: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/>',
     apreton: '<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2L15 11"/><path d="M3 8l4-4 5 5"/><path d="m21 8-4-4-4.5 4.5a2 2 0 0 0 2.8 2.8L17 9.5"/><path d="M3 8v6l6 6 2-2"/><path d="M21 8v6l-2 2"/>',
     rayo: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    pdf: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 10v6"/><path d="m9.5 13.5 2.5 2.5 2.5-2.5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     regalo: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8S10.5 3.5 8 3.5a2.2 2.2 0 0 0 0 4.5h4zM12 8s1.5-4.5 4-4.5a2.2 2.2 0 0 1 0 4.5h-4z"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
     firma: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M8.5 17c1.5-2 2.5-2 3 0s1.5 1 2.5-.5 1.5 0 2 .5"/>',
@@ -69,7 +71,8 @@
     if (sinPrecio(p)) return "Consultar precio";
     return (p.precioDesde ? "Desde " : "") + dinero(p.precio) + (p.operacion === "arriendo" ? " al mes" : "");
   }
-  const ESTADOS = { reservada: "Reservada", vendida: "Vendida" };
+  // la web solo recibe propiedades Disponibles; estos nombres quedan por si se usan en el futuro
+  const ESTADOS = { separada: "Separada", vendida: "Vendida" };
   function oficinaDe(p) {
     const ofs = (window.ANDAGANA || {}).oficinas || [];
     return ofs.find(o => o.id === (p && p.oficina)) || ofs[0] || null;
@@ -117,9 +120,9 @@
       msg = p.estado === "vendida"
         ? "Hola Andagana Corporación, vi la propiedad " + cod + ": " + p.titulo + " (" + ubicacion(p) + "), que ya está vendida. ¿Tienen algo similar?"
         : "Hola Andagana Corporación, me interesa la propiedad " + cod + ": " + p.titulo +
-          " (" + ubicacion(p) + "), " + precioPlano(p) + ". ¿Me pueden dar más información sobre el financiamiento?";
+          " (" + ubicacion(p) + "), " + precioPlano(p) + ". ¿Me pueden dar más información y asesoría para financiarla?";
     } else {
-      msg = "Hola Andagana Corporación, me gustaría recibir información sobre sus propiedades y el financiamiento inmediato.";
+      msg = "Hola Andagana Corporación, me gustaría recibir información sobre sus propiedades y asesoría para mi financiamiento.";
     }
     // cada propiedad escribe al WhatsApp de su oficina; el resto, al número principal
     const of = p ? oficinaDe(p) : null;
@@ -129,7 +132,7 @@
 
   // ---------- Oficinas ----------
   function oficinaWA(o) {
-    const msg = "Hola Andagana Corporación (" + o.nombre + "), me gustaría recibir información sobre sus propiedades y el financiamiento.";
+    const msg = "Hola Andagana Corporación (" + o.nombre + "), me gustaría recibir información sobre sus propiedades y asesoría para mi financiamiento.";
     return "https://wa.me/" + o.whatsapp + "?text=" + encodeURIComponent(msg);
   }
   function oficinaRuta(o) {
@@ -169,7 +172,7 @@
       '<div class="tarjeta-foto">' +
         '<img src="' + esc(foto(p, 0)) + '" alt="' + esc(p.titulo) + '" loading="lazy">' +
         (estado ? '<span class="franja-estado estado-' + p.estado + '">' + estado + "</span>" : "") +
-        (p.financiamiento !== false && !estado ? '<span class="etiqueta-fin">' + icono("rayo") + "Financiamiento inmediato</span>" : "") +
+        (p.financiamiento !== false && !estado ? '<span class="etiqueta-fin">' + icono("banco") + "Asesoría para tu financiamiento</span>" : "") +
         (p.destacada ? '<span class="etiqueta-destacada">★ Destacada</span>' : "") +
         '<span class="etiqueta-tipo">' + esc(p.subtipo || nombreTipo(p.tipo)) + (p.operacion === "arriendo" ? " · Arriendo" : "") + "</span>" +
         '<span class="tarjeta-fotos-num">' + icono("camara") + (p.fotos || []).length + "</span>" +
@@ -190,6 +193,19 @@
 
   function iniciarComun() {
     const cfg = window.ANDAGANA || {};
+    // menú del celular (☰)
+    document.querySelectorAll(".encabezado").forEach(h => {
+      const nav = h.querySelector(".nav");
+      if (!nav || h.querySelector(".menu-movil")) return;
+      nav.id = nav.id || "menu-principal";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "menu-movil";
+      b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", nav.id);
+      b.innerHTML = icono("menu") + "<span>Menú</span>";
+      b.addEventListener("click", () => { const a = h.classList.toggle("menu-abierto"); b.setAttribute("aria-expanded", a); });
+      nav.addEventListener("click", e => { if (e.target.closest("a")) { h.classList.remove("menu-abierto"); b.setAttribute("aria-expanded", "false"); } });
+      nav.before(b);
+    });
     const oficinas = cfg.oficinas || [];
     document.querySelectorAll("[data-oficinas-tarjetas]").forEach(el => { el.innerHTML = oficinas.map(tarjetaOficina).join(""); });
     document.querySelectorAll("[data-oficinas-pie]").forEach(el => { el.innerHTML = oficinas.map(oficinaPie).join(""); });
@@ -205,6 +221,7 @@
       if (url) a.href = url; else a.hidden = true;
     });
     document.querySelectorAll("[data-anio]").forEach(el => { el.textContent = new Date().getFullYear(); });
+    document.querySelectorAll("[data-nota-tasa]").forEach(el => { if (cfg.notaTasa) el.textContent = cfg.notaTasa; });
   }
 
   window.AG = { icono, dinero, m2, precioHTML, precioPlano, sinPrecio, areaTerrenoTexto, TIPOS, iconoTipo, nombreTipo, ESTADOS, oficinaDe, foto, esc, ubicacion, whatsappURL, tarjeta, iniciarComun };

@@ -36,6 +36,8 @@
   "mapaEnlace": "",
   "mapaTexto": "Conocoto, Quito, Ecuador",
   "estado": "disponible",
+  "autorizacion": "si",
+  "fechaEncargo": "",
   "destacada": false,
   "subtipo": "Lote",
   "ordenCatalogo": 46,
