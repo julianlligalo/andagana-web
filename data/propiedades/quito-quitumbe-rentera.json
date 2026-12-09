@@ -1,4 +1,6 @@
 {
+  "mapaTexto": "Terminal Quitumbe, Quito, Ecuador",
+  "ordenCatalogo": 52,
   "codigo": "000021CT",
   "titulo": "Casa rentera en Quitumbe",
   "tipo": "casa-rentera",
@@ -7,6 +9,7 @@
   "sector": "Quitumbe",
   "provincia": "Pichincha",
   "oficina": "quito",
+  "mapaEnlace": "",
   "precio": 130000,
   "consultarPrecio": false,
   "precioDesde": false,
@@ -39,14 +42,11 @@
     "/img/propiedades/quito-quitumbe-rentera/05.jpg",
     "/img/propiedades/quito-quitumbe-rentera/06.jpg"
   ],
-  "mapaEnlace": "",
-  "mapaTexto": "Terminal Quitumbe, Quito, Ecuador",
-  "estado": "disponible",
+  "estado": "separada",
   "autorizacion": "si",
-  "fechaEncargo": "",
+  "fechaEncargo": "2026-12-09",
   "destacada": false,
   "subtipo": "Casa rentera",
-  "ordenCatalogo": 52,
   "fechaPublicacion": "2026-11-25",
   "guid": "andagana-000021ct"
 }
