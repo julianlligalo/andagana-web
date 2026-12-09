@@ -2,9 +2,10 @@
 
 Este archivo se actualiza solo cada vez que se guardan cambios. No hace falta editarlo.
 
-⚠️ **Hay 8 aviso(s) por corregir.** La página sigue funcionando: las propiedades con problemas se muestran de forma segura hasta que se corrijan.
+⚠️ **Hay 9 aviso(s) por corregir.** La página sigue funcionando: las propiedades con problemas se muestran de forma segura hasta que se corrijan.
 
 - **data/propiedades/patate-lote-mandarinas.json** — «Lote con árboles frutales en Patate» no tiene código.
+- **data/propiedades/quito-camal-metropolitano-casa.json** — La foto «img/propiedades/quito-camal-metropolitano-casa/06.jpg» no existe en el sitio; se omitió.
 - **data/propiedades** — 56 propiedad(es) publicada(s) no tienen «Fecha del encargo». Complétala la próxima vez que edites cada una: 0000001CA, 000511DG, 000082CE, 00055G, 00002CA, 000001CA, 000001DG, 00069HT, 000023HS, 00056DM, 000051DM, 00006, 00005HSA, 00069HT, 0000CA, 00084HT, 0000CA, 000221CA, 000003HS, 00007HT, 000031HT, 00055DG, 00024DG, 000001CA, 00072HSA, patate-lote-mandarinas, 000012HT, 000041HT, 0000CA, 000021CT, 00005EP, 000071CT, 000002EP, 000511EP, 000561EP, 00006EP, 000088EP, 000061EP, 000501EP, 000051EP, 000871EP, 000021CT, 000531HT, 00031HT, 00062HT, 00003HT, 000000CA, 000001DG, 000000CA, 00025CE, 000092HT, 00003WLL, 00027WLL, 000511GM, 000501HT, 000561GS.
 - **data/propiedades/guano-san-andres-casa-4-dormitorios.json** — El código 000001CA está repetido en 2 propiedades: «Casa de 4 dormitorios en San Andrés de Guano» (data/propiedades/guano-san-andres-casa-4-dormitorios.json), «Casa de campo con amplio terreno en Montalvo» (data/propiedades/montalvo-casa-de-campo.json).
 - **data/propiedades/huachi-chico-la-magdalena-lote.json** — El código 000001DG está repetido en 2 propiedades: «Lote en Huachi Chico - La Magdalena» (data/propiedades/huachi-chico-la-magdalena-lote.json), «Lote de 3.400 m² en Santa Rosa» (data/propiedades/santa-rosa-lote-3400.json).
