@@ -18,4 +18,4 @@ Este archivo se actualiza solo cada vez que se guardan cambios. No hace falta ed
 
 No es un error: solo se publican las «Disponibles» con autorización firmada.
 
-- **Casa rentera en Quitumbe** (000021CT) — estado «separada»
+- **Casa rentera en Quitumbe** (000021CT) — estado «vendida»
