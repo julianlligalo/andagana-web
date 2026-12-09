@@ -118,10 +118,24 @@
     if (derecha2) texto(doc, derecha2, PAG_AN - M, 17.5, { negrita: true, tam: 12, color: ORO_CLARO, alinear: "right" });
   }
 
+  // Créditos al pie de cada página: el año se actualiza solo; el nombre es un enlace a WhatsApp
+  const WA_AUTOR = "https://wa.me/593982011648?text=" + encodeURIComponent("Hola, vi la página de Corporación Andagana y quiero información sobre una página web");
+  function creditos(doc, y) {
+    const cx = PAG_AN / 2, tam = 6.2;
+    texto(doc, "© " + new Date().getFullYear() + " Corporación Andagana. Todos los derechos reservados.", cx, y, { tam: tam, color: PLATA, alinear: "center" });
+    const a = "Diseño y desarrollo web: ", b = "Ing. Julián Lligalo, MBA";
+    doc.setFont("helvetica", "normal"); doc.setFontSize(tam);
+    const wa = doc.getTextWidth(a), wb = doc.getTextWidth(b), x0 = cx - (wa + wb) / 2, y2 = y + 2.9;
+    texto(doc, a, x0, y2, { tam: tam, color: PLATA });
+    texto(doc, b, x0 + wa, y2, { tam: tam, color: ORO_CLARO });
+    doc.setDrawColor.apply(doc, ORO_CLARO); doc.setLineWidth(0.1); doc.line(x0 + wa, y2 + 0.5, x0 + wa + wb, y2 + 0.5);
+    doc.link(x0 + wa, y2 - 2.2, wb, 3, { url: WA_AUTOR });
+  }
+
   function pie(doc, p) {
     const c = cfg();
     const of = (c.oficinas || []).find(o => o.id === p.oficina) || (c.oficinas || [])[0] || {};
-    const y0 = 262;
+    const y0 = 252;
     doc.setFillColor.apply(doc, ORO); doc.rect(0, y0 - 1.1, PAG_AN, 1.1, "F");
     doc.setFillColor.apply(doc, NAVY); doc.rect(0, y0, PAG_AN, PAG_AL - y0, "F");
     texto(doc, "¿Te interesa? Escríbenos o agenda tu visita", M, y0 + 8, { negrita: true, tam: 11, color: [255, 255, 255] });
@@ -131,6 +145,8 @@
     texto(doc, c.eslogan || "Financiamos oportunidades, entregamos hogares.", M, y0 + 30, { tam: 7.5, color: ORO, negrita: true });
     qr(doc, p ? urlFicha(p) : base(), PAG_AN - M - 25, y0 + 4, 25);
     texto(doc, "Escanea para ver la ficha", PAG_AN - M - 12.5, y0 + 32.5, { tam: 5.8, color: PLATA, alinear: "center" });
+    doc.setDrawColor.apply(doc, NAVY2); doc.setLineWidth(0.2); doc.line(M, y0 + 34.6, PAG_AN - M, y0 + 34.6);
+    creditos(doc, y0 + 37.8);
   }
 
   // ---------- Página de una propiedad ----------
@@ -210,7 +226,7 @@
       yi += Math.ceil(extras.length / 2) * 4.6 + 2;
     }
     // Descripción: lo que quepa hasta el pie
-    const limite = 256;
+    const limite = 246;
     if (p.descripcion && yi < limite - 10) {
       texto(doc, "Descripción", M, yi + 3, { negrita: true, tam: 10, color: NAVY });
       const lineas = Math.max(1, Math.floor((limite - (yi + 8)) / 3.9));
@@ -282,6 +298,7 @@
     qr(doc, base(), PAG_AN / 2 - 13, 245, 26);
     texto(doc, webCorta(), PAG_AN / 2, 276, { tam: 8.5, color: [255, 255, 255], alinear: "center" });
     texto(doc, c.eslogan || "Financiamos oportunidades, entregamos hogares.", PAG_AN / 2, 284, { tam: 9, color: ORO, alinear: "center", negrita: true });
+    creditos(doc, 288.6);
   }
 
   async function catalogo(lista, filtros, btn) {

@@ -69,6 +69,7 @@
     ["#financiamiento", "seccion_financiamiento"],
     ["#como-funciona", "seccion_como_funciona"],
     ["#contacto", "seccion_contacto"],
+    [".pie-creditos", "credito_desarrollo_web"],
     [".pie", "pie_pagina"]
   ];
   function origen(el) {

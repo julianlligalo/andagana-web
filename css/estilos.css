@@ -1197,3 +1197,9 @@ html { scroll-padding-top: 90px; }
 }
 /* tablet y pantallas medianas: las flechas laterales no tocan el texto */
 @media (min-width: 768px) and (max-width: 1330px) { .diapo-grid { padding-inline: 3.7rem; } }
+
+/* ---------- Créditos al final del pie de página ---------- */
+.pie-creditos { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.06); text-align: center; font-size: .74rem; line-height: 1.55; color: var(--silver-500); }
+.pie-creditos p { margin: 0; }
+.enlace-autor { color: var(--silver-300); text-decoration: underline; text-decoration-color: rgba(205,211,220,.4); text-underline-offset: 2px; }
+.enlace-autor:hover, .enlace-autor:focus-visible { color: var(--white); text-decoration-color: currentColor; }
