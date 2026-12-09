@@ -11,14 +11,15 @@ media:
 
 settings:
   # conserva los datos internos que no aparecen en el formulario (orden del catálogo, etc.)
-  content: true
+  content:
+    merge: true
   commit:
     identity: user
     templates:
-      create: "Nueva propiedad: {filename} (por {userName})"
-      update: "Propiedad actualizada: {filename} (por {userName})"
-      delete: "Propiedad eliminada: {filename} (por {userName})"
-      rename: "Propiedad renombrada: {oldFilename} → {newFilename} (por {userName})"
+      create: "Nueva propiedad: {path} (por {userName})"
+      update: "Propiedad actualizada: {path} (por {userName})"
+      delete: "Propiedad eliminada: {path} (por {userName})"
+      rename: "Propiedad renombrada: {oldPath} → {newPath} (por {userName})"
 
 content:
   - name: propiedades
@@ -60,12 +61,12 @@ content:
         default: casa
         options:
           values:
-            - { name: casa, label: Casa }
-            - { name: terreno, label: Terreno / Lote }
-            - { name: departamento, label: Departamento }
-            - { name: local, label: Local }
-            - { name: casa-rentera, label: Casa rentera }
-            - { name: otro, label: Otro }
+            - { value: casa, label: Casa }
+            - { value: terreno, label: Terreno / Lote }
+            - { value: departamento, label: Departamento }
+            - { value: local, label: Local }
+            - { value: casa-rentera, label: Casa rentera }
+            - { value: otro, label: Otro }
       - name: operacion
         label: Operación
         type: select
@@ -73,8 +74,8 @@ content:
         default: venta
         options:
           values:
-            - { name: venta, label: Venta }
-            - { name: arriendo, label: Arriendo }
+            - { value: venta, label: Venta }
+            - { value: arriendo, label: Arriendo }
 
       # ---------- Ubicación ----------
       - name: canton
@@ -98,8 +99,8 @@ content:
         description: "El botón de WhatsApp de esta propiedad irá al número de esta oficina."
         options:
           values:
-            - { name: ambato, label: "Matriz Ambato (099 267 4556)" }
-            - { name: quito, label: "Sucursal Quito (096 182 3598)" }
+            - { value: ambato, label: "Matriz Ambato (099 267 4556)" }
+            - { value: quito, label: "Sucursal Quito (096 182 3598)" }
       - name: mapaEnlace
         label: Enlace de Google Maps
         type: string
@@ -232,9 +233,9 @@ content:
         description: "Solo las «Disponibles» con autorización firmada se ven en la página y en los feeds. «Separada» o «Vendida» la retira de la web."
         options:
           values:
-            - { name: disponible, label: Disponible }
-            - { name: separada, label: Separada }
-            - { name: vendida, label: Vendida }
+            - { value: disponible, label: Disponible }
+            - { value: separada, label: Separada }
+            - { value: vendida, label: Vendida }
       - name: autorizacion
         label: "Autorización escrita del propietario para publicar (encargo/contrato firmado)"
         type: select
@@ -242,8 +243,8 @@ content:
         description: "Elige «Sí» solo si el propietario firmó el encargo o contrato de comercialización. Con «No», la propiedad NO se publica en la web ni en los feeds."
         options:
           values:
-            - { name: si, label: "Sí, está firmada" }
-            - { name: "no", label: "No" }
+            - { value: si, label: "Sí, está firmada" }
+            - { value: "no", label: "No" }
       - name: fechaEncargo
         label: Fecha del encargo
         type: date
