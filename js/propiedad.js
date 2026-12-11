@@ -84,10 +84,10 @@
   if (p.habitaciones) caract.push({ ic: "cama", t: "Habitaciones", v: String(p.habitaciones), ok: true });
   if (p.banos) caract.push({ ic: "bano", t: "Baños", v: String(p.banos), ok: true });
 
-  // ---------- Mapa: SOLO el sector (nunca la ubicación exacta de la propiedad) ----------
+  // ---------- Mapa: solo el sector, salvo que la propiedad tenga "coordenadas" (punto exacto autorizado) ----------
   const consultaMapa = [p.sector && p.sector !== p.canton ? p.sector : "", p.canton, p.provincia, "Ecuador"].filter(Boolean).join(", ");
-  const mapaSrc = "https://maps.google.com/maps?q=" + encodeURIComponent(consultaMapa) + "&z=14&hl=es&output=embed";
-  const mapaLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(consultaMapa);
+  const mapaSrc = "https://maps.google.com/maps?q=" + (p.coordenadas ? p.coordenadas + "&z=16" : encodeURIComponent(consultaMapa) + "&z=14") + "&hl=es&output=embed";
+  const mapaLink = p.coordenadas ? "https://www.google.com/maps?q=" + p.coordenadas : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(consultaMapa);
 
   const relacionadas = similares(p, p.id);
 
@@ -129,8 +129,10 @@
         '<section class="bloque"><h2>Descripción</h2><p>' + esc(p.descripcion) + "</p></section>" +
         // Mapa del sector
         '<section class="bloque"><h2>Ubicación</h2>' +
-          '<div class="mapa"><iframe src="' + esc(mapaSrc) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa del sector ' + esc(ubicacion(p)) + '"></iframe></div>' +
-          '<div class="mapa-nota"><span>Ubicación referencial del sector. Te damos la ubicación exacta al agendar tu visita.</span><a href="' + esc(mapaLink) + '" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div>' +
+          '<div class="mapa"><iframe src="' + esc(mapaSrc) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="' + (p.coordenadas ? "Mapa de la propiedad en " : "Mapa del sector ") + esc(ubicacion(p)) + '"></iframe></div>' +
+          (p.coordenadas
+            ? '<a class="btn btn-navy mapa-llegar" href="' + esc(mapaLink) + '" target="_blank" rel="noopener" data-como-llegar>' + icono("mapa") + "Cómo llegar</a>"
+            : '<div class="mapa-nota"><span>Ubicación referencial del sector. Te damos la ubicación exacta al agendar tu visita.</span><a href="' + esc(mapaLink) + '" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div>') +
         "</section>" +
       "</div>" +
       // Lateral de precio

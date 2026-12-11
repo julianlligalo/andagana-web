@@ -82,7 +82,7 @@
   }
   document.addEventListener("click", function (e) {
     if (!e.target.closest) return;
-    // "Cómo llegar" de una oficina
+    // "Cómo llegar" de una oficina o de una propiedad con punto exacto
     var ruta = e.target.closest("[data-como-llegar]");
     if (ruta) {
       var of = ruta.closest("[data-oficina]");

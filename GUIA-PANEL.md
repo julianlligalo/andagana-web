@@ -46,6 +46,7 @@ En el celular, el menú se abre con el botón ☰.
    - **Precio (USD)**: solo el número, sin puntos ni $, por ejemplo `59000`. Si no quieres mostrarlo, déjalo vacío y activa **Consultar precio**.
    - **Áreas**: solo el número de m², por ejemplo `1142`.
    - **Características**: elige de la lista. Lo que no esté, escríbelo en **Otras características**, una por línea.
+   - **Punto exacto en el mapa** (opcional): coordenadas, por ejemplo `-1.301244,-78.658360`. Si lo llenas, la ficha muestra **a todo el público** el punto exacto y el botón **Cómo llegar**. Úsalo solo para lotizaciones o con permiso del propietario; vacío, se ve solo el sector.
    - **Enlace de Google Maps** (opcional):
      1. En la app de Google Maps, busca el lugar y toca «Compartir».
      2. Copia el enlace y pégalo aquí.

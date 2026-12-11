@@ -261,7 +261,7 @@ foreach ($f in $archivos) {
     caracteristicas = @($caract)
     descripcion = Get-Texto $o "descripcion"
     fotos = @($fotos)
-    # el enlace de Google Maps es solo interno: la web nunca muestra la ubicación exacta
+    # el enlace de Google Maps es solo interno: la web no muestra la ubicación exacta (salvo el campo «coordenadas»)
     mapaTexto = Get-Texto $o "mapaTexto"
     orden = (Get-Numero $o "ordenCatalogo")
     fechaPublicacion = (Get-Fecha $o "fechaPublicacion").ToString("yyyy-MM-dd")
@@ -273,6 +273,15 @@ foreach ($f in $archivos) {
     $waNum = ($waTexto -replace '\D', '') -replace '^00', '' -replace '^0(?=9\d{8}$)', '593' -replace '^(?=9\d{8}$)', '593'
     if ($waNum -match '^5939\d{8}$') { $p.Add("whatsapp", $waNum) }
     else { Add-Error $rel "«$titulo»: el WhatsApp propio «$waTexto» no es un celular válido de Ecuador; se usó el de la oficina." }
+  }
+  # Punto exacto en el mapa (opcional): solo si se llenan las coordenadas; si no, la ficha muestra el sector
+  $coord = (Get-Texto $o "coordenadas") -replace '\s', ''
+  if ($coord) {
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $esPunto = $coord -match '^(-?\d{1,2}\.\d+),(-\d{2}\.\d+)$'
+    # límites aproximados del Ecuador, incluidas las Galápagos
+    if ($esPunto -and [double]::Parse($Matches[1], $inv) -ge -5.1 -and [double]::Parse($Matches[1], $inv) -le 1.8 -and [double]::Parse($Matches[2], $inv) -ge -92.1 -and [double]::Parse($Matches[2], $inv) -le -75.1) { $p.Add("coordenadas", $coord) }
+    else { Add-Error $rel "«$titulo»: las coordenadas «$coord» no son un punto válido del Ecuador (ej.: -1.301244,-78.658360); se mostró solo el sector." }
   }
   if (-not $p.canton) { Add-Error $rel "«$titulo» no tiene cantón." }
   if ($p.fotos.Count -eq 0) { Add-Error $rel "«$titulo» no tiene fotos." }

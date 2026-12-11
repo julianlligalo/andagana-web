@@ -108,6 +108,13 @@ content:
         pattern:
           regex: "^$|^5939\\d{8}$"
           message: "Escribe el celular con 593 y sin espacios. Ej.: 593982011648"
+      - name: coordenadas
+        label: Punto exacto en el mapa (opcional)
+        type: string
+        description: "Coordenadas: latitud,longitud. Ej.: -1.301244,-78.658360. OJO: si lo llenas, la ficha muestra a todo el público el punto exacto y el botón «Cómo llegar». Úsalo solo para lotizaciones o con permiso del propietario. Vacío = solo se ve el sector."
+        pattern:
+          regex: "^$|^-?\\d{1,2}\\.\\d+, ?-\\d{2}\\.\\d+$"
+          message: "Escribe latitud y longitud separadas por una coma. Ej.: -1.301244,-78.658360"
       - name: mapaEnlace
         label: Enlace de Google Maps
         type: string
