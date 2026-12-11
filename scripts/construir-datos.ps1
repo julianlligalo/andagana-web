@@ -19,7 +19,6 @@ $carpeta = Join-Path $Raiz "data/propiedades"
 $TIPOS = @("casa", "terreno", "departamento", "local", "casa-rentera", "otro")
 $OFICINAS = @("ambato", "quito")            # deben coincidir con data/empresa.js
 $ESTADOS = @("disponible", "separada", "vendida")   # "reservada" (nombre antiguo) se convierte en "separada"
-$NOTA_TASA = "*Tasa referencial de entidades del sistema financiero con las que gestionamos créditos. Sujeta a análisis y aprobación de la entidad. Corporación Andagana no otorga créditos; brinda asesoría y acompañamiento."
 $OPERACIONES = @("venta", "arriendo")
 $SITIO = "https://julianlligalo.github.io/andagana-web/"   # dirección pública (para el feed RSS)
 $NOMBRES_TIPO = @{ casa = "Casa"; terreno = "Terreno"; departamento = "Departamento"; local = "Local"; "casa-rentera" = "Casa rentera"; otro = "Propiedad" }
@@ -412,11 +411,10 @@ foreach ($p in $enFeed) {
   if ($amb.Count) { [void]$lineas.Add("🛏️ " + ($amb -join " · ")) }
   if ($p.caracteristicas.Count) { [void]$lineas.Add("✅ " + (@($p.caracteristicas | Select-Object -First 8) -join " · ")) }
   [void]$lineas.Add("💰 " + $(if ($p.precioEspecial -and -not $p.consultarPrecio) { "Precio especial: " } else { "Precio: " }) + $precio)
-  if ($p.financiamiento) { [void]$lineas.Add("🏦 Te ayudamos a financiar tu propiedad – tasas desde el 8,5%*") }
+  if ($p.financiamiento) { [void]$lineas.Add("🏦 Te asesoramos para financiar tu propiedad.") }
   [void]$lineas.Add("📲 WhatsApp: $($wa.visible) → https://wa.me/$($wa.numero)")
   [void]$lineas.Add("🔗 Fotos y detalles: $enlace")
   if ($p.codigo) { [void]$lineas.Add("Código: $($p.codigo)") }
-  if ($p.financiamiento) { [void]$lineas.Add(""); [void]$lineas.Add($NOTA_TASA) }
 
   $x.WriteStartElement("item")
   $x.WriteElementString("title", $titulo)
