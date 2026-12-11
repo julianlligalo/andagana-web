@@ -4,7 +4,7 @@
    se muestra "Esta propiedad ya no está disponible" con 3 similares. */
 (function () {
   "use strict";
-  const { icono, m2, precioHTML, precioPlano, sinPrecio, areaTerrenoTexto, iconoTipo, nombreTipo, oficinaDe, foto, esc, ubicacion, whatsappURL, tarjeta, iniciarComun } = window.AG;
+  const { icono, m2, precioHTML, precioPlano, sinPrecio, areaTerrenoTexto, iconoTipo, nombreTipo, contactoDe, foto, esc, ubicacion, whatsappURL, tarjeta, iniciarComun } = window.AG;
   const TODAS = window.PROPIEDADES || [];
   const RETIRADAS = window.PROPIEDADES_RETIRADAS || [];
   const cfg = window.ANDAGANA || {};
@@ -69,7 +69,7 @@
   const area = areaTerrenoTexto(p);
   const esTerreno = p.tipo === "terreno";
   const noAplica = esTerreno ? "No aplica" : "No especificado";
-  const oficina = oficinaDe(p);
+  const contacto = contactoDe(p);
   const conAsesoria = p.financiamiento !== false;
 
   // ---------- Características con iconos ----------
@@ -146,7 +146,7 @@
           (conAsesoria ? '<div class="fin">' + icono("banco") + "<div>Asesoría para tu financiamiento<span>Te ayudamos a financiar tu propiedad – tasas desde el 8,5%*</span></div></div>" : "") +
           '<a class="btn btn-wa btn-bloque" href="' + esc(wa) + '" target="_blank" rel="noopener">' + icono("whatsapp") + "Me interesa, escribir por WhatsApp</a>" +
           '<button type="button" class="btn btn-borde-navy btn-bloque btn-pdf" id="btn-pdf-ficha">' + icono("pdf") + "Descargar ficha en PDF</button>" +
-          '<div class="tel">' + (oficina ? "Atiende: " + esc(oficina.nombre) + " · <strong>" + esc(oficina.telefonoVisible || oficina.telefono) + "</strong>" : "") + "</div>" +
+          '<div class="tel">' + (contacto.visible ? (contacto.propio ? "WhatsApp" : "Atiende: " + esc(contacto.nombre)) + " · <strong>" + esc(contacto.visible) + "</strong>" : "") + "</div>" +
           (conAsesoria ? '<p class="nota-tasa-chica">' + esc(cfg.notaTasa || "") + "</p>" : "") +
         "</div>" +
       "</aside>" +

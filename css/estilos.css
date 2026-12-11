@@ -387,7 +387,7 @@ button, input, select { font: inherit; color: inherit; }
 .pill-navy { background: var(--navy-800); color: var(--white); }
 
 .ficha-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 2rem; align-items: start; }
-@media (max-width: 980px) { .ficha-grid { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .ficha-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Galería */
 .galeria { background: var(--white); border-radius: var(--radius); padding: .6rem; box-shadow: var(--shadow); border: 1px solid var(--silver-200); }
@@ -845,7 +845,8 @@ button, input, select { font: inherit; color: inherit; }
 /* ---------- Botones de PDF ---------- */
 .btn-pdf { gap: .5rem; }
 .btn-pdf.generando { opacity: .75; cursor: progress; }
-.precio-caja .btn-pdf { margin-top: .6rem; }
+.precio-caja .btn-pdf { margin-top: .6rem; color: var(--white); }
+.precio-caja .btn-pdf:hover { background: rgba(255,255,255,.12); }
 #propiedades .seccion-titulo .btn-pdf { align-self: flex-end; }
 @media (max-width: 640px) { #propiedades .seccion-titulo .btn-pdf { width: 100%; } }
 

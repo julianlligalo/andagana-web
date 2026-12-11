@@ -101,6 +101,13 @@ content:
           values:
             - { value: ambato, label: "Matriz Ambato (099 267 4556)" }
             - { value: quito, label: "Sucursal Quito (096 182 3598)" }
+      - name: whatsapp
+        label: WhatsApp propio (opcional)
+        type: string
+        description: "Solo si esta propiedad la atiende otro número de Andagana, no el de la oficina. Ej.: 593982011648. Vacío = número de la oficina. NUNCA pongas el teléfono del propietario."
+        pattern:
+          regex: "^$|^5939\\d{8}$"
+          message: "Escribe el celular con 593 y sin espacios. Ej.: 593982011648"
       - name: mapaEnlace
         label: Enlace de Google Maps
         type: string

@@ -35,8 +35,12 @@
       img.src = url;
     });
   }
-  // recorta la foto para llenar un recuadro (como object-fit: cover) y la comprime
-  async function foto(url, anchoMm, altoMm, px) {
+  async function esVertical(url) {
+    try { const i = await cargarImagen(url); return i.naturalHeight > i.naturalWidth; } catch (e) { return false; }
+  }
+  // recorta la foto para llenar un recuadro (como object-fit: cover) y la comprime;
+  // con "completa" la muestra entera, sobre un fondo desenfocado de la misma foto
+  async function foto(url, anchoMm, altoMm, px, completa) {
     try {
       const img = await cargarImagen(url);
       const c = document.createElement("canvas");
@@ -45,7 +49,15 @@
       const esc = Math.max(c.width / img.naturalWidth, c.height / img.naturalHeight);
       const w = img.naturalWidth * esc, h = img.naturalHeight * esc;
       ctx.fillStyle = "#e4e8ee"; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(img, (c.width - w) / 2, (c.height - h) / 2, w, h);
+      if (completa) {
+        const mini = document.createElement("canvas"); mini.width = 24; mini.height = Math.max(1, Math.round(24 * c.height / c.width));
+        const k = mini.width / c.width;
+        mini.getContext("2d").drawImage(img, (c.width - w) / 2 * k, (c.height - h) / 2 * k, w * k, h * k);
+        ctx.imageSmoothingQuality = "high"; ctx.drawImage(mini, 0, 0, c.width, c.height);
+        ctx.fillStyle = "rgba(10,26,69,.6)"; ctx.fillRect(0, 0, c.width, c.height);
+        const e2 = Math.min(c.width / img.naturalWidth, c.height / img.naturalHeight), w2 = img.naturalWidth * e2, h2 = img.naturalHeight * e2;
+        ctx.drawImage(img, (c.width - w2) / 2, (c.height - h2) / 2, w2, h2);
+      } else ctx.drawImage(img, (c.width - w) / 2, (c.height - h) / 2, w, h);
       return c.toDataURL("image/jpeg", 0.72);
     } catch (e) { return null; }
   }
@@ -135,11 +147,12 @@
   function pie(doc, p) {
     const c = cfg();
     const of = (c.oficinas || []).find(o => o.id === p.oficina) || (c.oficinas || [])[0] || {};
+    const ct = window.AG.contactoDe(p);
     const y0 = 252;
     doc.setFillColor.apply(doc, ORO); doc.rect(0, y0 - 1.1, PAG_AN, 1.1, "F");
     doc.setFillColor.apply(doc, NAVY); doc.rect(0, y0, PAG_AN, PAG_AL - y0, "F");
     texto(doc, "¿Te interesa? Escríbenos o agenda tu visita", M, y0 + 8, { negrita: true, tam: 11, color: [255, 255, 255] });
-    texto(doc, "WhatsApp " + (of.nombre || "") + ": " + (of.telefonoVisible || c.whatsappVisible || ""), M, y0 + 14.5, { tam: 9.5, color: ORO_CLARO, negrita: true });
+    texto(doc, (ct.propio ? "WhatsApp: " : "WhatsApp " + ct.nombre + ": ") + (ct.visible || c.whatsappVisible || ""), M, y0 + 14.5, { tam: 9.5, color: ORO_CLARO, negrita: true });
     texto(doc, (of.direccion || ""), M, y0 + 19.5, { tam: 7.8, color: PLATA, ancho: 140, maxLineas: 1 });
     texto(doc, "Fotos y detalles: " + webCorta() + (p ? "/propiedad.html?id=" + p.id : ""), M, y0 + 24.5, { tam: 7.2, color: PLATA, ancho: 140, maxLineas: 1 });
     texto(doc, c.eslogan || "Financiamos oportunidades, entregamos hogares.", M, y0 + 30, { tam: 7.5, color: ORO, negrita: true });
@@ -160,8 +173,10 @@
 
     // Fotos: principal + hasta 3 pequeñas
     const fotos = (p.fotos || []).map((_, i) => AG.foto(p, i));
-    const altoP = 82;
-    const principal = fotos[0] ? await foto(fotos[0], ANCHO, altoP, 1100) : null;
+    // si la única foto es vertical (p. ej. un plano de lotes), va entera y más alta
+    const completa = fotos.length === 1 && await esVertical(fotos[0]);
+    const altoP = completa ? 112 : 82;
+    const principal = fotos[0] ? await foto(fotos[0], ANCHO, altoP, completa ? 1600 : 1100, completa) : null;
     if (principal) doc.addImage(principal, "JPEG", M, y, ANCHO, altoP);
     else { doc.setFillColor.apply(doc, FONDO); doc.rect(M, y, ANCHO, altoP, "F"); }
     y += altoP + 2.5;

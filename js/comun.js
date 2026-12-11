@@ -77,6 +77,13 @@
     const ofs = (window.ANDAGANA || {}).oficinas || [];
     return ofs.find(o => o.id === (p && p.oficina)) || ofs[0] || null;
   }
+  // WhatsApp que atiende una propiedad: el suyo propio si lo tiene (campo "whatsapp") o el de su oficina
+  function contactoDe(p) {
+    const of = oficinaDe(p) || {};
+    const propio = p && p.whatsapp;
+    if (!propio) return { propio: false, nombre: of.nombre || "", numero: of.whatsapp || "", visible: of.telefonoVisible || of.telefono || "" };
+    return { propio: true, nombre: "", numero: propio, visible: propio.replace(/^593(\d{2})(\d{3})(\d{4})$/, "0$1 $2 $3") };
+  }
   function areaTerrenoTexto(p) {
     if (p.areaTerrenoTexto) return p.areaTerrenoTexto;
     if (p.areaTerreno == null) return null;
@@ -124,9 +131,8 @@
     } else {
       msg = "Hola Andagana Corporación, me gustaría recibir información sobre sus propiedades y asesoría para mi financiamiento.";
     }
-    // cada propiedad escribe al WhatsApp de su oficina; el resto, al número principal
-    const of = p ? oficinaDe(p) : null;
-    const numero = (of && of.whatsapp) || cfg.whatsapp || "593992674556";
+    // cada propiedad escribe a su WhatsApp propio o al de su oficina; el resto, al número principal
+    const numero = (p && contactoDe(p).numero) || cfg.whatsapp || "593992674556";
     return "https://wa.me/" + numero + "?text=" + encodeURIComponent(msg);
   }
 
@@ -224,5 +230,5 @@
     document.querySelectorAll("[data-nota-tasa]").forEach(el => { if (cfg.notaTasa) el.textContent = cfg.notaTasa; });
   }
 
-  window.AG = { icono, dinero, m2, precioHTML, precioPlano, sinPrecio, areaTerrenoTexto, TIPOS, iconoTipo, nombreTipo, ESTADOS, oficinaDe, foto, esc, ubicacion, whatsappURL, tarjeta, iniciarComun };
+  window.AG = { icono, dinero, m2, precioHTML, precioPlano, sinPrecio, areaTerrenoTexto, TIPOS, iconoTipo, nombreTipo, ESTADOS, oficinaDe, contactoDe, foto, esc, ubicacion, whatsappURL, tarjeta, iniciarComun };
 })();

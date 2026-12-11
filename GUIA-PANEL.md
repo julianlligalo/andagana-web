@@ -40,6 +40,7 @@ En el celular, el menú se abre con el botón ☰.
    - **Autorización escrita del propietario para publicar**: elige **Sí** solo si el propietario firmó el encargo o contrato de comercialización. Con **No**, la propiedad se guarda en el panel pero **no aparece** en la página, en el feed de Facebook ni en el catálogo de Meta.
    - **Fecha del encargo**: el día en que el propietario firmó. Las 56 propiedades que ya estaban se marcaron con autorización «Sí» pero sin fecha: complétala la próxima vez que edites cada una (el panel la pide al guardar).
    - **Oficina responsable**: el botón de WhatsApp de la propiedad irá al número de esa oficina.
+   - **WhatsApp propio** (opcional): si lo llenas (ej. `593982011648`), reemplaza al número de la oficina en la ficha, el PDF y los feeds de esa propiedad. Nunca pongas el teléfono del propietario.
      - Ambato: 099 267 4556
      - Quito: 096 182 3598
    - **Precio (USD)**: solo el número, sin puntos ni $, por ejemplo `59000`. Si no quieres mostrarlo, déjalo vacío y activa **Consultar precio**.

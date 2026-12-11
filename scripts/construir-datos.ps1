@@ -267,6 +267,13 @@ foreach ($f in $archivos) {
     fechaPublicacion = (Get-Fecha $o "fechaPublicacion").ToString("yyyy-MM-dd")
     guid = Get-Texto $o "guid"
   }
+  # WhatsApp propio de la propiedad (opcional): reemplaza al de la oficina en la ficha, el PDF y los feeds
+  $waTexto = Get-Texto $o "whatsapp"
+  if ($waTexto) {
+    $waNum = ($waTexto -replace '\D', '') -replace '^00', '' -replace '^0(?=9\d{8}$)', '593' -replace '^(?=9\d{8}$)', '593'
+    if ($waNum -match '^5939\d{8}$') { $p.Add("whatsapp", $waNum) }
+    else { Add-Error $rel "«$titulo»: el WhatsApp propio «$waTexto» no es un celular válido de Ecuador; se usó el de la oficina." }
+  }
   if (-not $p.canton) { Add-Error $rel "«$titulo» no tiene cantón." }
   if ($p.fotos.Count -eq 0) { Add-Error $rel "«$titulo» no tiene fotos." }
 
@@ -377,6 +384,7 @@ foreach ($p in $enFeed) {
   $titulo = "$tipoNombre" + $(if ($p.operacion -eq "arriendo") { " en arriendo" } else { "" }) + " en $lugar – $precio"
   $enlace = $SITIO + "propiedad.html?id=" + [Uri]::EscapeDataString($p.id)
   $wa = $WA_OFICINA[$p.oficina]; if (-not $wa) { $wa = $WA_OFICINA["ambato"] }
+  if ($p.whatsapp) { $wa = @{ numero = $p.whatsapp; visible = ($p.whatsapp -replace '^593(\d{2})(\d{3})(\d{4})$', '0$1 $2 $3') } }
 
   $ubic = (@($p.sector, $p.canton, $p.provincia) | Where-Object { $_ } | Select-Object -Unique) -join ", "
   $lineas = New-Object System.Collections.ArrayList
