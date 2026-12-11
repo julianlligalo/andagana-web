@@ -173,14 +173,19 @@
 
     // Fotos: principal + hasta 3 pequeñas
     const fotos = (p.fotos || []).map((_, i) => AG.foto(p, i));
-    // si la única foto es vertical (p. ej. un plano de lotes), va entera y más alta
-    const completa = fotos.length === 1 && await esVertical(fotos[0]);
+    // con una o dos fotos y la principal vertical (p. ej. un plano de lotes), van enteras, más altas y lado a lado
+    const completa = fotos.length <= 2 && fotos.length > 0 && await esVertical(fotos[0]);
+    const doble = completa && fotos.length === 2, anchoP = doble ? (ANCHO - 2.5) / 2 : ANCHO;
     const altoP = completa ? 112 : 82;
-    const principal = fotos[0] ? await foto(fotos[0], ANCHO, altoP, completa ? 1600 : 1100, completa) : null;
-    if (principal) doc.addImage(principal, "JPEG", M, y, ANCHO, altoP);
-    else { doc.setFillColor.apply(doc, FONDO); doc.rect(M, y, ANCHO, altoP, "F"); }
+    const principal = fotos[0] ? await foto(fotos[0], anchoP, altoP, completa && !doble ? 1600 : 1100, completa) : null;
+    if (principal) doc.addImage(principal, "JPEG", M, y, anchoP, altoP);
+    else { doc.setFillColor.apply(doc, FONDO); doc.rect(M, y, anchoP, altoP, "F"); }
+    if (doble) {
+      const segunda = await foto(fotos[1], anchoP, altoP, 1100, true);
+      if (segunda) doc.addImage(segunda, "JPEG", M + anchoP + 2.5, y, anchoP, altoP);
+    }
     y += altoP + 2.5;
-    const extra = fotos.slice(1, 4);
+    const extra = doble ? [] : fotos.slice(1, 4);
     if (extra.length) {
       const gap = 2.5, w = (ANCHO - gap * 2) / 3, h = 27;
       for (let i = 0; i < extra.length; i++) {
